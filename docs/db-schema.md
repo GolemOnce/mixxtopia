@@ -67,15 +67,17 @@
 - title	varchar(100)	제목
 - content	varchar(500)	내용
 - member	array<string>	멤버
+- category	enum	투표 종류
 - link	varchar(200)	투표 링크
-- organizer	varchar(50)	주관(벅스/멜론/엠넷플러스/팬앤스타/빅크/쿠궁 등 투표 매체, enum 아닌 자유 텍스트)
+- organizer	varchar(50)	주관(벅스/멜론/엠넷플러스/팬앤스타/빅크/쿠궁 등 투표 매체, enum 아닌 자유 텍스트. 프론트 UI 라벨은 "주최")
 - start_at	TIMESTAMP	시작
 - end_at	TIMESTAMP	끝
 
 ### 참고
-- schedules와 구조가 거의 동일(엔티티 구현도 동일 패턴)하나 category/location 없음
+- schedules와 구조가 거의 동일(엔티티 구현도 동일 패턴)하나 location 없음
+- category는 schedules.category와 달리 관리자가 추가/수정/삭제하는 컬렉션이 아니라 고정 enum(`VoteCategory`: musicbroad, award, etc / 화면 표시는 음악방송, 시상식, 기타) — 투표 종류는 3가지로 충분하다고 판단해 스케줄처럼 확장 가능한 구조로 만들지 않음
 - 등록/수정 시 start_at이 end_at보다 늦으면 400으로 거절
-- 목록 조회는 member/organizer 쿼리파라미터로 필터링, start_at 오름차순 정렬이 기본값
+- 목록 조회는 member/organizer/category 쿼리파라미터로 필터링, start_at 오름차순 정렬이 기본값
 
 ## schedules(schedule.py)
 - schedule_id	UUID	PK

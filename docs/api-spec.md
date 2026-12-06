@@ -46,9 +46,10 @@
 투표 삭제	DELETE	/votes/{vote_id}	투표	admin,manager
 
 ### 참고
-- `GET /votes`는 쿼리파라미터 `member`, `organizer`(벅스/멜론/엠넷플러스 등 투표 매체)로 필터링 가능. 기본 정렬은 `start_at` 오름차순
+- `GET /votes`는 쿼리파라미터 `member`, `organizer`(벅스/멜론/엠넷플러스 등 투표 매체, 프론트 UI 라벨은 "주최"), `category`로 필터링 가능. 기본 정렬은 `start_at` 오름차순
+- category는 schedules와 달리 관리자 CRUD 없이 고정 enum(`VoteCategory`: musicbroad/음악방송, award/시상식, etc/기타) 3종만 — 종류가 늘어날 일이 거의 없다고 판단해 스케줄처럼 별도 컬렉션으로 분리하지 않음
 - 등록/수정 시 start_at > end_at이면 400
-- 삭제는 soft delete(BaseEntity의 deleted_at). schedules와 구조는 거의 동일하나 category/location 없음
+- 삭제는 soft delete(BaseEntity의 deleted_at). schedules와 구조는 거의 동일하나 location 없음(category는 있음)
 
 ## schedules(schedule.py)
 스케줄 조회	GET	/schedules	스케줄	all

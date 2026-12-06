@@ -2,7 +2,8 @@ import { useState } from 'react'
 
 import { api, authErrorMessage } from '../api/client'
 import { toDatetimeLocal, toIso } from '../lib/date'
-import { NMIXX_MEMBERS, useScheduleCategories, type ScheduleItem } from '../lib/scheduleCategories'
+import { NMIXX_MEMBERS } from '../lib/members'
+import { useScheduleCategories, type ScheduleItem } from '../lib/scheduleCategories'
 import Modal from './Modal'
 
 export default function ScheduleFormModal({
@@ -152,7 +153,7 @@ export default function ScheduleFormModal({
             ))}
           </div>
         </div>
-        <div className="row schedule-row-half">
+        <div className="row row-half">
           <input
             value={organizer}
             onChange={(e) => setOrganizer(e.target.value)}
@@ -178,7 +179,7 @@ export default function ScheduleFormModal({
             required
           />
         </div>
-        <div className="row schedule-row-half">
+        <div className="row row-half">
           <label>
             시작{' '}
             <input

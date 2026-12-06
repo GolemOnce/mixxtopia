@@ -454,8 +454,8 @@ textarea {
   resize: none;
 }
 
-/* 일정 등록(ScheduleNew) — 주최/장소, 시작/종료처럼 한 줄에 두 칸을 반반씩 채우는 행. */
-.schedule-row-half > * {
+/* 일정/투표 등록 모달 — 주최/장소, 시작/종료처럼 한 줄에 두 칸을 반반씩 채우는 행. */
+.row-half > * {
   flex: 1 1 0;
   min-width: 0;
 }

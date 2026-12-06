@@ -24,7 +24,8 @@ export default function AdminHome() {
         <Link to="/admin/schedule-category">일정 종류 관리</Link>
       </div>
       <div className="row">
-        <Link to="/vote/new">투표 등록</Link>
+        {/* 투표 등록도 일정과 동일하게 /vote 페이지 안의 모달로 바뀜 */}
+        <Link to="/vote">투표 등록</Link>
       </div>
       {/* manager는 접근 불가(admin 전용)라 링크 자체를 안 보여줌 */}
       {user?.role === 'admin' && (

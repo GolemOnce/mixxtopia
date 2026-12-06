@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 
 import { api, authErrorMessage } from '../api/client'
 import { useCurrentUser } from '../auth/useCurrentUser'
+import VoteFormModal from '../components/VoteFormModal'
 import { formatDate } from '../lib/date'
+import { VOTE_CATEGORY_LABELS, type VoteCategory } from '../lib/voteCategories'
 
 interface VoteItem {
   vote_id: string
   title: string
   content: string
   member: string[]
+  category: VoteCategory
   link: string
   organizer: string
   start_at: string
@@ -49,13 +51,13 @@ const VOTE_FILTER_LABELS: Record<VoteFilter, string> = {
 const VOTE_FILTERS: VoteFilter[] = ['active', 'ended', 'all']
 
 export default function Vote() {
-  const navigate = useNavigate()
   const { isAdmin } = useCurrentUser()
 
   const [votes, setVotes] = useState<VoteItem[]>([])
   const [loading, setLoading] = useState(true)
   const [listError, setListError] = useState<string | null>(null)
   const [statusFilter, setStatusFilter] = useState<VoteFilter>('active')
+  const [newModalOpen, setNewModalOpen] = useState(false)
 
   async function loadVotes() {
     setLoading(true)
@@ -104,7 +106,7 @@ export default function Vote() {
     <div className="card">
       {isAdmin && (
         <div className="row">
-          <button type="button" className="primary" onClick={() => navigate('/vote/new')}>
+          <button type="button" className="primary" onClick={() => setNewModalOpen(true)}>
             투표 등록
           </button>
         </div>
@@ -138,7 +140,8 @@ export default function Vote() {
               <span>{v.title}</span>
             </div>
             <div className="muted">
-              {v.organizer} · {formatDate(v.start_at)} ~ {formatDate(v.end_at)}
+              {VOTE_CATEGORY_LABELS[v.category]} · {v.organizer} · {formatDate(v.start_at)} ~{' '}
+              {formatDate(v.end_at)}
             </div>
             {v.member.length > 0 && <div className="muted">멤버: {v.member.join(', ')}</div>}
             <div>{v.content}</div>
@@ -159,6 +162,8 @@ export default function Vote() {
           </div>
         )
       })}
+
+      {newModalOpen && <VoteFormModal onClose={() => setNewModalOpen(false)} onSaved={loadVotes} />}
     </div>
   )
 }

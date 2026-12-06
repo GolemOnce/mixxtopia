@@ -43,10 +43,6 @@ export function useScheduleCategories() {
   return { categories, loading, refetch }
 }
 
-// 멤버 선택 버튼용 고정 목록. 값은 그대로 member 배열에 저장되는 한글 표기다
-// (bustercall.ts의 영문 키 변환과 달리, 스케줄은 애초에 한글 문자열을 그대로 써왔다).
-export const NMIXX_MEMBERS = ['릴리', '해원', '설윤', '배이', '지우', '규진']
-
 // 삭제된 종류를 참조하는 과거 일정 등 목록에 없는 category_id가 올 수 있다 — 그런 경우
 // 원문 그대로 보여준다.
 export function findCategoryLabel(categories: ScheduleCategoryItem[], categoryId: string): string {

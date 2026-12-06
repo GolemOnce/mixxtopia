@@ -15,12 +15,18 @@ class InvalidTimeRangeError(Exception):
     pass
 
 
-async def list_votes(member: str | None = None, organizer: str | None = None) -> list[dict]:
+async def list_votes(
+    member: str | None = None,
+    organizer: str | None = None,
+    category: str | None = None,
+) -> list[dict]:
     query: dict = {"deleted_at": None}
     if member is not None:
         query["member"] = member
     if organizer is not None:
         query["organizer"] = organizer
+    if category is not None:
+        query["category"] = category
 
     return [doc async for doc in votes_col.find(query).sort("start_at", 1)]
 
@@ -41,6 +47,7 @@ async def create_vote(payload: VoteCreateRequest, created_by: UUID) -> dict:
         title=payload.title,
         content=payload.content,
         member=payload.member,
+        category=payload.category,
         link=payload.link,
         organizer=payload.organizer,
         start_at=payload.start_at,

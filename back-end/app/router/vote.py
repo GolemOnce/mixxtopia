@@ -14,6 +14,7 @@ def _to_response(doc: dict) -> VoteResponse:
         title=doc["title"],
         content=doc["content"],
         member=doc["member"],
+        category=doc["category"],
         link=doc["link"],
         organizer=doc["organizer"],
         start_at=doc["start_at"],
@@ -22,8 +23,10 @@ def _to_response(doc: dict) -> VoteResponse:
 
 
 @router.get("", response_model=list[VoteResponse])
-async def list_votes(member: str | None = None, organizer: str | None = None):
-    docs = await vote_service.list_votes(member=member, organizer=organizer)
+async def list_votes(
+    member: str | None = None, organizer: str | None = None, category: str | None = None
+):
+    docs = await vote_service.list_votes(member=member, organizer=organizer, category=category)
     return [_to_response(doc) for doc in docs]
 
 

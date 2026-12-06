@@ -24,7 +24,6 @@ import Privacy from './pages/Privacy'
 import Schedule from './pages/Schedule'
 import Terms from './pages/Terms'
 import Vote from './pages/Vote'
-import VoteNew from './pages/VoteNew'
 
 export default function App() {
   return (
@@ -49,14 +48,6 @@ export default function App() {
         <Route path="/official/:officialId" element={<OfficialDetail />} />
         <Route path="/schedule" element={<Schedule />} />
         <Route path="/vote" element={<Vote />} />
-        <Route
-          path="/vote/new"
-          element={
-            <RequireAdmin>
-              <VoteNew />
-            </RequireAdmin>
-          }
-        />
         <Route path="/board" element={<Board />} />
         <Route path="/board/new" element={<BoardNew />} />
         <Route path="/board/:postId" element={<BoardPost />} />

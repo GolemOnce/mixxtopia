@@ -163,11 +163,12 @@
 - synced_at	TIMESTAMP	NULLABLE	캠페인 종료(sync) 시점
 
 ### 참고
-- category enum (컴백(comeback), 생일(birthday), n주년(anniversary))
+- category enum (컴백(comeback), 생일(birthday), n주년(anniversary), 데뷔(debut))
 - detail 컴백의 경우 "곡 이름"(예_Heavy Seranade), 생일은 "YYYY"(예_2026), n주년은 데뷔 연도 기준
-  연차로 환산할 "YYYY"(예_2027 → 데뷔(2022) 기준 5주년. 프론트의 BusterCall.tsx에서 계산)
+  연차로 환산할 "YYYY"(예_2027 → 데뷔(2022) 기준 5주년. 프론트의 BusterCall.tsx에서 계산),
+  데뷔는 해외 데뷔용으로 "나라 이름"(예_일본)
 - db에서 "mixxtopia" Database의 "phrases" 컬렉션에서 category와 detail조합으로
-- member는 생일일 경우 단일 멤버 이름(lily, haewon, sullyoon, bae, jiwoo, kyujin)으로, 컴백이나 n주년은 nmixx로 구분.
+- member는 생일일 경우 단일 멤버 이름(lily, haewon, sullyoon, bae, jiwoo, kyujin)으로, 컴백, n주년, 데뷔는 nmixx로 구분.
 - 유동문구1+고정문구1+유동문구2+고정문구2+유동문구3 으로 조합됨(app.service.bustercall의 get_phrases)
 - is_current는 최초 명세에 없던 필드로, 관리자가 캠페인을 전환하면 해당 문서만 is_current=true, 나머지는 false로 내리기 위해 추가함. 등록(POST) 시점엔 항상 false(초안)이고, 전환(activate)을 따로 호출해야 true가 됨
 - (category, detail, member) 조합에 unique index(partial, deleted_at:None인 문서끼리만) — member까지 포함해야 같은 해에 생일인 멤버가 둘 이상이어도 서로 다른 캠페인으로 구분됨(category+detail만으로는 충돌). soft delete 후엔 같은 조합으로 재등록 가능

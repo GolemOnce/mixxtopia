@@ -21,6 +21,8 @@ function buildTitle(cfg: PhrasesConfig): string {
       return `${cfg.detail} ${CATEGORY_LABELS.comeback} 해시태그 총공 원클릭`
     case 'anniversary':
       return `데뷔 ${Number(cfg.detail) - 2022}주년 해시태그 총공 원클릭`
+    case 'debut':
+      return `${cfg.detail} ${CATEGORY_LABELS.debut} 해시태그 총공 원클릭`
   }
 }
 

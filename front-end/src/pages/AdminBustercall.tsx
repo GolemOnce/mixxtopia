@@ -23,6 +23,13 @@ interface Campaign {
 
 const NEW_CAMPAIGN = 'new'
 
+const DETAIL_PLACEHOLDERS: Record<Category, string> = {
+  comeback: '곡 이름',
+  birthday: 'YYYY(데뷔 연도 기준 연차로 변환됨)',
+  anniversary: 'YYYY(데뷔 연도 기준 연차로 변환됨)',
+  debut: '나라 이름(일본, 중국 등)',
+}
+
 function parsePairText(text: string): string[] {
   const byLine = text
     .split('\n')
@@ -344,9 +351,7 @@ export default function AdminBustercall() {
               value={detail}
               onChange={(e) => setDetail(e.target.value)}
               maxLength={16}
-              placeholder={
-                category === 'comeback' ? '곡 이름' : 'YYYY(데뷔 연도 기준 연차로 변환됨)'
-              }
+              placeholder={DETAIL_PLACEHOLDERS[category]}
               disabled={isEditing}
               required
             />

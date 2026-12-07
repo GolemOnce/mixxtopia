@@ -20,6 +20,7 @@ class BustercallCategory(str, Enum):
     comeback = "comeback"
     birthday = "birthday"
     anniversary = "anniversary"
+    debut = "debut"
 
 
 class Phrase(BaseEntity):

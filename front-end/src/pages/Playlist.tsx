@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
+import PlaylistImportModal from '../components/PlaylistImportModal'
 import {
   addSongToPlaylist,
+  appendSongsToPlaylist,
   clearPlaylist,
   createCustomPlaylist,
   deleteCustomPlaylist,
@@ -17,6 +19,7 @@ import {
 import {
   buildOneClickLinks,
   downloadLinksAsTxt,
+  EXPORT_SITES,
   normalizeForSearch,
   SITE_LABELS,
   SITE_VARIANTS,
@@ -46,6 +49,7 @@ export default function Playlist() {
   const [variantKey, setVariantKey] = useState(SITE_VARIANTS.melon[0].key)
   const [links, setLinks] = useState<string[]>([])
   const [skippedCount, setSkippedCount] = useState(0)
+  const [importOpen, setImportOpen] = useState(false)
 
   useEffect(() => {
     fetch('/api/playlists', { cache: 'no-store' })
@@ -143,6 +147,16 @@ export default function Playlist() {
     const title = prompt('새 플레이리스트 이름을 입력하세요.', '나만의 플레이리스트')
     if (!title || !title.trim()) return
     setCustomState((prev) => createCustomPlaylist(prev, title.trim()))
+    setViewMode('custom')
+  }
+
+  function handleImportCreate(title: string, songIds: string[]) {
+    setCustomState((prev) => createCustomPlaylist(prev, title, songIds))
+    setViewMode('custom')
+  }
+
+  function handleImportAppend(songIds: string[]) {
+    setCustomState((prev) => appendSongsToPlaylist(prev, prev.activeId, songIds))
     setViewMode('custom')
   }
 
@@ -337,6 +351,14 @@ export default function Playlist() {
             <button type="button" className="playlist-nav-add" onClick={handleCreateCustom}>
               + 새 플레이리스트
             </button>
+            <button
+              type="button"
+              className="playlist-nav-add"
+              disabled={catalogLoading || !!catalogError}
+              onClick={() => setImportOpen(true)}
+            >
+              + URL로 가져오기
+            </button>
           </div>
         </nav>
 
@@ -404,14 +426,14 @@ export default function Playlist() {
 
             <h3>원클릭 추가하기</h3>
             <div className="row playlist-platform-chips">
-              {Object.entries(SITE_LABELS).map(([value, label]) => (
+              {EXPORT_SITES.map((value) => (
                 <button
                   key={value}
                   type="button"
                   className={`playlist-platform-chip${site === value ? ' active' : ''}`}
-                  onClick={() => handleSiteChange(value as PlaylistSite)}
+                  onClick={() => handleSiteChange(value)}
                 >
-                  {label}
+                  {SITE_LABELS[value]}
                 </button>
               ))}
             </div>
@@ -519,6 +541,16 @@ export default function Playlist() {
           )}
         </div>
       </div>
+
+      {importOpen && (
+        <PlaylistImportModal
+          songs={songs}
+          activeTitle={activePlaylist.title}
+          onCreate={handleImportCreate}
+          onAppend={handleImportAppend}
+          onClose={() => setImportOpen(false)}
+        />
+      )}
     </div>
   )
 }

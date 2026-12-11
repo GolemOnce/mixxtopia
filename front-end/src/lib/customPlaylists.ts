@@ -53,11 +53,25 @@ export function saveCustomPlaylists(state: CustomPlaylistsState): void {
 export function createCustomPlaylist(
   state: CustomPlaylistsState,
   title: string,
+  songIds: string[] = [],
 ): CustomPlaylistsState {
   const id = randomId()
   return {
-    playlists: [...state.playlists, { id, title, songIds: [] }],
+    playlists: [...state.playlists, { id, title, songIds }],
     activeId: id,
+  }
+}
+
+export function appendSongsToPlaylist(
+  state: CustomPlaylistsState,
+  id: string,
+  musicIds: string[],
+): CustomPlaylistsState {
+  return {
+    ...state,
+    playlists: state.playlists.map((p) =>
+      p.id === id ? { ...p, songIds: [...p.songIds, ...musicIds] } : p,
+    ),
   }
 }
 

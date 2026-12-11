@@ -51,6 +51,11 @@ export const SITE_LABELS: Record<PlaylistSite, string> = {
   vibe: '바이브',
 }
 
+// "원클릭 추가하기"에서 url을 만들어 주는 사이트. 바이브는 원클릭 재생이 막혀서 내보내기
+// 목록에서만 뺐다 — 예전 바이브 링크를 플레이리스트로 가져오는 기능(playlistImport.ts)은
+// 그대로 지원한다. 다시 열리면 여기에 'vibe'만 추가하면 된다(VIBE_VARIANTS는 남겨둠).
+export const EXPORT_SITES: PlaylistSite[] = ['melon', 'bugs', 'genie', 'flo']
+
 export interface LinkVariant {
   key: string
   label: string

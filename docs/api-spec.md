@@ -154,6 +154,7 @@
 ### 참고
 - `GET /playlists`는 플레이리스트를 만들기 위한 곡 목록 조회(엔믹스 관련 곡만 존재). 모든 데이터(music 고유필드 전부)를 다 가져오고 (26.10.10 현재 109곡) 프론트에서 필터링(곡명, 앨범명)으로 검색, 선택해서 플레이리스트에 추가하는 기능을 메인으로 playlist페이지 구현
 - "나만의 플레이리스트"(커스텀, 여러 개 생성/전환 가능)는 서버에 저장하지 않고 프론트 localStorage에만 보관 — 캐시 삭제 시 함께 사라짐. 그래서 전용 API 없음
+- 원클릭 url → 플레이리스트 가져오기도 전용 API 없음 — url에서 사이트별 곡 번호를 뽑아 `GET /playlists`로 받아둔 곡 목록(melon/genie/bugs/flo/vibe 필드)과 프론트에서 매칭한다(front-end/src/lib/playlistImport.ts). 바이브는 원클릭 재생이 막혀 url 만들기(내보내기)에서만 빠졌고 가져오기는 지원
 - "권장 플레이리스트"는 bustercall의 phrases와 동일한 구조(is_current 패턴) — 관리자(음원총공팀)가 등록/수정한 것 중 하나만 `is_current: true`로 공개 노출. 등록/수정 시 song_ids에 없는 곡 id가 섞여 있으면 400
 - `PATCH /playlists/recommended/campaigns/{playlist_id}`는 bustercall과 동일하게 "내용 수정 + is_current로 전환" 의미(식별자 성격의 필드가 없어 title/song_ids 둘 다 수정 가능)
 - 캐싱(Redis 등)은 아직 적용하지 않음 — 트래픽 보고 나중에 고려

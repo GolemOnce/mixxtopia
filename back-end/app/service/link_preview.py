@@ -31,9 +31,17 @@ def _validate_format(url: str) -> None:
 
 def _is_safe_ip(ip_str: str) -> bool:
     """사설/루프백/링크로컬(169.254.169.254 클라우드 메타데이터 포함)/예약/멀티캐스트
-    대역이면 전부 거부한다 — SSRF 방지."""
+    대역이면 전부 거부한다 — SSRF 방지.
+
+    - IPv4-mapped IPv6(::ffff:a.b.c.d)는 안에 든 IPv4로 풀어서 판단한다. 파이썬 버전마다
+      판정이 달라서(3.10은 ::ffff:8.8.8.8 허용, 3.12는 거부) 직접 풀어 동작을 고정한다.
+    - is_global을 함께 요구해서 is_private에 안 잡히는 비공인 대역(100.64.0.0/10 CGNAT
+      등)까지 거부한다.
+    """
     ip = ipaddress.ip_address(ip_str)
-    return not (
+    if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
+        ip = ip.ipv4_mapped
+    return ip.is_global and not (
         ip.is_private
         or ip.is_loopback
         or ip.is_link_local
@@ -84,7 +92,8 @@ async def _send_pinned(client: httpx.AsyncClient, url: str) -> httpx.Response:
 
     ip = _resolve_safe_ip(parsed.hostname)
     port = parsed.port or (443 if parsed.scheme == "https" else 80)
-    pinned_url = parsed._replace(netloc=f"{ip}:{port}").geturl()
+    host = f"[{ip}]" if ":" in ip else ip  # IPv6 주소는 URL에서 대괄호로 감싸야 함
+    pinned_url = parsed._replace(netloc=f"{host}:{port}").geturl()
 
     request = client.build_request(
         "GET",
@@ -123,7 +132,7 @@ async def _fetch(url: str) -> bytes:
                         content += chunk
                         if len(content) > MAX_BYTES:
                             break
-                    return content
+                    return content[:MAX_BYTES]  # 마지막 청크가 넘친 만큼 잘라냄
                 finally:
                     await resp.aclose()
     except httpx.HTTPError as exc:

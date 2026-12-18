@@ -43,7 +43,7 @@ npm run preview (빌드 결과 로컬 프리뷰)
 ```bash
 # back-end — uv 사용(pip보다 빠름, pip 호환이라 requirements.txt 그대로 사용)
 uv pip install -r requirements.txt
-uv pip install -r requirements-dev.txt   # ruff 등 개발용 도구 포함
+uv pip install -r requirements-dev.txt   # ruff, pytest 등 개발용 도구 포함
 ```
 
 <br></br>
@@ -66,3 +66,19 @@ ruff format .
 ```
 
 `.claude/hooks/post_edit_check.sh`가 Write/Edit 직후 위 도구로 자동 체크한다(node_modules/venv 설치 전이면 tsc --noEmit / py_compile로 폴백).
+
+<br></br>
+
+---
+
+<br></br>
+
+# 테스트
+
+```bash
+# back-end — pytest(설정은 back-end/pyproject.toml). DB/Redis/네트워크 없이 돈다
+cd back-end
+pytest -q
+```
+
+main push 시 CI(`.github/workflows/deploy.yml`의 build-check)에서 린트와 함께 실행되고, 실패하면 배포되지 않는다.

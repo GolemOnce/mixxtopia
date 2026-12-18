@@ -18,6 +18,8 @@ S3_ENDPOINT_URL = os.environ.get("S3_ENDPOINT_URL", "http://localhost:4566") or 
 S3_ACCESS_KEY = os.environ.get("S3_ACCESS_KEY", "test")
 S3_SECRET_KEY = os.environ.get("S3_SECRET_KEY", "test")
 S3_REGION = os.environ.get("S3_REGION", "ap-northeast-2")
+# 타래 글 본문에 넣는 "타래 원글" 링크의 사이트 주소
+SITE_URL = os.environ.get("MIXXTOPIA_SITE_URL", "https://mixxtopia.site").rstrip("/")
 S3_BUCKET = os.environ.get("S3_BUCKET", "mixxtopia-media")
 # 프로덕션에서는 CloudFront 도메인으로 교체. 로컬은 LocalStack을 path-style로 그대로 공개 노출.
 # .env.example처럼 빈 문자열로 둔 경우도 "안 정해짐"으로 취급해서 기본값을 쓴다

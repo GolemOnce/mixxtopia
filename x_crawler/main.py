@@ -5,15 +5,16 @@ import argparse
 import asyncio
 import logging
 import random
+from datetime import datetime
 from pathlib import Path
 
 import httpx
 import yaml
 from playwright.async_api import BrowserContext, async_playwright
 
-from . import mongo_sync, s3_upload
-from .browser import RateLimited, SessionExpired, crawl_account
-from .formatter import build_post, save_post
+from . import env, mongo_sync, s3_upload
+from .browser import PageBlocked, RateLimited, SessionExpired, crawl_account, open_context
+from .formatter import build_post, is_thread, save_post, thread_content, thread_title
 from .media import download_all
 from .models import Tweet
 from .storage import Storage
@@ -37,6 +38,19 @@ async def sync_to_mixxtopia(
     if await mongo_sync.official_exists(tweet.id):
         return
 
+    content = tweet.text
+    if is_thread(tweet):
+        # 타래 글: 제목은 🧵 + 원글 제목, 본문 끝엔 mixxtopia의 원글 링크. 트윗은 오래된
+        # 순으로 처리해서 같은 실행에서 원글이 먼저 들어가 있다.
+        root = await mongo_sync.find_official_by_tweet(tweet.conversation_id)
+        if root is not None:
+            title = thread_title(root["title"])
+            content = thread_content(tweet.text, f"{env.SITE_URL}/official/{root['_id']}")
+        else:
+            log.warning("[%s] 타래 원글(%s)이 DB에 없음 → 원글 링크 없이 저장", tweet.username,
+                        tweet.conversation_id)
+            title = thread_title(title)
+
     # 원본은 전부(사진+영상) S3에 올려서 로컬 디스크에만 의존하지 않게 한다.
     # officials.photo_links/video_links는 타입별로 나눠 담는다(각각 최대 4개 —
     # X 자체 업로드 제한과 동일. animated_gif도 parser.py에서 이미 mp4로 받아와서 영상 취급).
@@ -51,7 +65,7 @@ async def sync_to_mixxtopia(
             video_links.append(url)
 
     await mongo_sync.insert_official(
-        tweet, official_account, title, tweet.text, photo_links[:4], video_links[:4]
+        tweet, official_account, title, content, photo_links[:4], video_links[:4]
     )
 
 
@@ -63,10 +77,17 @@ async def process_account(
     acc: dict,
     backfill: bool = False,
     max_scrolls_override: int | None = None,
+    debug_dump: bool = False,
 ) -> None:
     username = acc["username"]
     sync_enabled = cfg.get("mixxtopia_sync", {}).get("enabled", False)
     last_id = store.get_last_id(username)
+    if last_id is None and sync_enabled and acc.get("official_account") and not backfill:
+        # 로컬 아카이브가 비어 있으면(새 PC/초기화) "첫 실행"으로 보고 과거까지 전부 훑게 된다.
+        # 운영 DB에 마지막으로 적재한 트윗을 시작점으로 써서 이미 있는 글을 다시 받지 않는다.
+        last_id = await mongo_sync.latest_tweet_id(acc["official_account"])
+        if last_id is not None:
+            log.info("[%s] 로컬 기록 없음 → 운영 DB의 마지막 트윗(%d)부터 수집", username, last_id)
     # --backfill이면 last_id를 무시하고 처음부터 다시 훑는다(이미 받은 트윗은
     # store.exists()가 걸러주니 재다운로드/재업로드는 안 됨 — 더 과거 글만 새로 처리됨).
     crawl_since = None if backfill else last_id
@@ -78,18 +99,34 @@ async def process_account(
         max_scrolls = acc.get("max_scrolls", cfg["max_scrolls"])
     log.info("[%s] 시작 (last_id=%s, backfill=%s, max_scrolls=%d)", username, last_id, backfill, max_scrolls)
 
+    dump_dir = None
+    if debug_dump:
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        dump_dir = BASE_DIR / "data" / "debug" / f"{username}_{stamp}"
     tweets = await crawl_account(
         context, username, crawl_since,
         max_scrolls=max_scrolls,
         stall_limit=cfg["stall_limit"],
+        dump_dir=dump_dir,
     )
+    if debug_dump:
+        # 진단 모드는 수집 결과를 로그로만 보여주고 로컬 기록/운영 DB/S3엔 아무것도 쓰지 않는다
+        newest = tweets[-1].created_at.isoformat() if tweets else "-"
+        log.info("[%s] 진단 모드: 파싱 %d개(최신 %s), 저장 안 함", username, len(tweets), newest)
+        return
 
     new_last_id = last_id
     saved = 0
+    already = 0
     for t in tweets:  # 오래된 순
         skip = (t.is_retweet and not acc.get("include_retweets", False)) or \
                (t.is_reply and not acc.get("include_replies", False))
-        if not skip and not store.exists(t.id):
+        if not skip and not store.exists(t.id) and sync_enabled and \
+                await mongo_sync.official_exists(t.id):
+            # 운영 DB에 이미 있는 글 — 미디어를 다시 받지 않고 로컬에 처리 기록만 남긴다
+            store.save(t, [])
+            already += 1
+        elif not skip and not store.exists(t.id):
             try:
                 files = await download_all(t, BASE_DIR / cfg["media_dir"], http)
                 post = build_post(t, files)
@@ -107,7 +144,13 @@ async def process_account(
 
     if new_last_id is not None and new_last_id != last_id:
         store.set_last_id(username, new_last_id)
-    log.info("[%s] 완료: 수집 %d / 저장 %d", username, len(tweets), saved)
+    log.info(
+        "[%s] 완료: 수집 %d / 저장 %d / 운영 DB에 이미 있음 %d",
+        username,
+        len(tweets),
+        saved,
+        already,
+    )
 
 
 async def run(
@@ -115,6 +158,7 @@ async def run(
     guest: bool = False,
     backfill: bool = False,
     max_scrolls_override: int | None = None,
+    debug_dump: bool = False,
 ) -> None:
     cfg = yaml.safe_load((BASE_DIR / "config.yaml").read_text(encoding="utf-8"))
     accounts = [a for a in cfg["accounts"] if only is None or a["username"].lower() == only.lower()]
@@ -127,23 +171,11 @@ async def run(
 
     store = Storage(str(BASE_DIR / cfg["db_path"]))
     async with async_playwright() as p, httpx.AsyncClient(timeout=60, follow_redirects=True) as http:
-        # save_session.py와 동일하게 자동화 탐지 신호를 줄여서, 저장된 세션으로 돌아다닐 때도
-        # X가 "자동화된 브라우저"로 보고 더 자주 막거나 rate-limit 걸지 않게 한다.
-        browser = await p.chromium.launch(
-            headless=cfg["headless"], args=["--disable-blink-features=AutomationControlled"]
-        )
         # --guest면 세션을 아예 안 실어서 로그아웃 상태(게스트)로 접속한다 — 공개 계정
         # 타임라인은 비로그인으로도 보이므로, "세션 쿠키 문제"와 "파서/엔드포인트 문제"를
         # 구분하는 용도로만 쓴다(실제 운영은 로그인 세션 기준).
-        context = await browser.new_context(
-            storage_state=None if guest else str(BASE_DIR / cfg["session_path"]),
-            locale="ko-KR",
-            timezone_id="Asia/Seoul",
-            viewport={"width": 1280, "height": 900},
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                "(KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36"
-            ),
+        browser, context = await open_context(
+            p, cfg["headless"], None if guest else BASE_DIR / cfg["session_path"]
         )
         session_expired = False
         try:
@@ -154,9 +186,13 @@ async def run(
                     await process_account(
                         context, http, store, cfg, acc,
                         backfill=backfill, max_scrolls_override=max_scrolls_override,
+                        debug_dump=debug_dump,
                     )
                 except RateLimited:
                     log.warning("rate limit → 남은 계정은 다음 실행으로 미룸")
+                    break
+                except PageBlocked as exc:
+                    log.error("%s → X가 접속을 거부함, 남은 계정은 다음 실행으로 미룸", exc)
                     break
                 except SessionExpired:
                     # 로그인 세션이 깨진 채로 끝까지 돌면 guest 쿠키가 쌓여서, 아래에서
@@ -198,7 +234,19 @@ if __name__ == "__main__":
         help="이번 실행만 config.yaml의 max_scrolls를 무시하고 이 값 사용. "
         "0이면 횟수 상한 없이 stall_limit에 도달할 때까지(=진짜 끝까지) 돈다",
     )
+    ap.add_argument(
+        "--debug-dump",
+        action="store_true",
+        help="진단용: 페이지 HTML/API 응답/화면을 data/debug/에 저장만 하고 "
+        "로컬 기록·운영 DB·S3엔 아무것도 쓰지 않음",
+    )
     args = ap.parse_args()
     asyncio.run(
-        run(args.account, guest=args.guest, backfill=args.backfill, max_scrolls_override=args.max_scrolls)
+        run(
+            args.account,
+            guest=args.guest,
+            backfill=args.backfill,
+            max_scrolls_override=args.max_scrolls,
+            debug_dump=args.debug_dump,
+        )
     )

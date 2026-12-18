@@ -40,9 +40,38 @@ async def ensure_indexes() -> None:
     await _officials_col().create_index("source_tweet_id")
 
 
+def _tweet_query(tweet_id: str) -> dict:
+    # 크롤러가 넣은 글은 source_tweet_id로, 관리자가 직접 등록한 글(source_tweet_id 없음)은
+    # 링크의 /status/{id}로 찾는다
+    return {
+        "$or": [
+            {"source_tweet_id": tweet_id},
+            {"link": {"$regex": f"/status/{tweet_id}(?:[^0-9]|$)"}},
+        ]
+    }
+
+
 async def official_exists(tweet_id: str) -> bool:
-    doc = await _officials_col().find_one({"source_tweet_id": tweet_id}, {"_id": 1})
+    doc = await _officials_col().find_one(_tweet_query(tweet_id), {"_id": 1})
     return doc is not None
+
+
+async def find_official_by_tweet(tweet_id: str) -> dict | None:
+    """이 트윗으로 만든 공식 글(삭제 안 된 것). 타래 글이 원글을 찾을 때 쓴다."""
+    return await _officials_col().find_one(
+        {**_tweet_query(tweet_id), "deleted_at": None}, {"_id": 1, "title": 1}
+    )
+
+
+async def latest_tweet_id(official_account: str) -> int | None:
+    """이 계정으로 크롤러가 마지막으로 적재한 트윗 id. 새 PC처럼 로컬 아카이브(SQLite)가
+    비어 있을 때 수집 시작점으로 써서, 운영 DB에 이미 있는 과거 글을 다시 훑지 않게 한다."""
+    doc = await _officials_col().find_one(
+        {"account": official_account, "source_tweet_id": {"$exists": True}},
+        {"source_tweet_id": 1},
+        sort=[("posted_at", -1)],
+    )
+    return int(doc["source_tweet_id"]) if doc else None
 
 
 async def insert_official(
@@ -71,6 +100,8 @@ async def insert_official(
         # 중복 삽입 방지용 — officials 컬렉션 자체 스키마엔 없는 필드지만,
         # Official 모델은 알 수 없는 필드를 무시하므로(ConfigDict 기본값) 안전하게 같이 저장 가능.
         "source_tweet_id": tweet.id,
+        # 타래 첫 글(원글)의 트윗 id — 단일 글이면 자기 자신. 나중에 타래를 다시 묶을 때 사용
+        "source_conversation_id": tweet.conversation_id,
     }
     await _officials_col().insert_one(doc)
     return doc

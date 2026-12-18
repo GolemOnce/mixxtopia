@@ -7,6 +7,10 @@ from .models import Media, Tweet
 
 KST = ZoneInfo("Asia/Seoul")
 
+THREAD_MARK = "🧵"  # 타래(자기 글에 이어 단 글) 제목 앞 표시
+TITLE_MAX = 100  # officials.title 최대 길이
+CONTENT_MAX = 1000  # officials.content 최대 길이
+
 
 def _title_from_text(text: str) -> str:
     """본문 첫 줄을 제목으로 쓴다. officials.title이 1~100자 제약이라 빈 줄/과 긴 줄을 보정."""
@@ -24,6 +28,27 @@ def _post_type(tweet: Tweet) -> str:
     if tweet.conversation_id and tweet.conversation_id != tweet.id:
         return "thread"
     return "standalone"
+
+
+def is_thread(tweet: Tweet) -> bool:
+    """자기 글에 이어 단 타래 글인지. conversation_id가 타래 첫 글(원글) id다."""
+    return _post_type(tweet) == "thread"
+
+
+def thread_title(root_title: str) -> str:
+    """타래 글 제목 = 타래 표시 + 원글 제목. 길이 제한 안에서 원글 제목 쪽을 자른다."""
+    prefix = f"{THREAD_MARK} "
+    return prefix + root_title[: TITLE_MAX - len(prefix)]
+
+
+def thread_content(text: str, root_url: str) -> str:
+    """타래 글 본문 = 자기 본문(있으면) + 빈 줄 + 원글 링크(마지막 줄). 상세 화면은 마지막
+    줄의 이 링크를 떼어 사진/영상 아래에 글자 링크로 보여준다(linkify.ts splitThreadLink).
+    길이 제한에선 링크를 지키고 본문 쪽을 자른다."""
+    link = f"[타래 원글]({root_url})"
+    if not text:
+        return link
+    return f"{text[: CONTENT_MAX - len(link) - 2]}\n\n{link}"
 
 
 def build_post(tweet: Tweet, files: list[tuple[int, Media, Path]]) -> dict:

@@ -27,6 +27,8 @@ from uuid import uuid4
 
 from pymongo import MongoClient
 
+from album_cover import available_cover_url
+
 BASE = Path(__file__).resolve().parent
 SONGS_FILE = BASE / "music" / "nmixx_songs_final.json"
 
@@ -53,6 +55,7 @@ def main() -> None:
             "_id": str(uuid4()),
             "song": s["song"],
             "album": s["album"],
+            "album_cover": available_cover_url(s["album"]),
             "artist": s["artist"],
             "duration": s.get("duration"),
             "melon": s.get("melon"),

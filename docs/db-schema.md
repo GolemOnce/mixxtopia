@@ -60,6 +60,8 @@
   - BaseEntity의 created_by(UUID 고정)와 달리 이 도메인만 UUID|str로 타입을 넓힘(`app/model/official.py`)
 - 미디어 링크는 photo 게시판과 경로 매칭. 둘 다 빈 배열 가능(미디어 없는 트윗)
 - x_crawler는 트윗의 사진/영상 원본을 전부 S3에 올리고, 타입별로 photo_links/video_links에 나눠 담는다
+- x_crawler 자동 등록 글엔 API로 노출하지 않는 필드가 더 있음: source_tweet_id(원본 트윗 ID, 중복 등록 판정), source_conversation_id(타래 첫 트윗 ID)
+- 타래(자기 트윗에 이어 단 트윗) 글은 제목이 `🧵 원글 제목`, 본문 마지막 줄이 `[타래 원글](https://mixxtopia.site/official/{원글 official_id})` — 상세 화면이 이 줄을 사진/영상 아래 글자 링크로 보여줌(`docs/x_crawler/261218_크롤러_정책_변경.md`)
 - account는 자유 문자열이 아니라 enum(`OfficialAccount`: nmixx_official, we_nmixx)으로 관리 — 프론트 전체/공트/멤트 탭 분기에 코드가 그 값을 직접 참조하기 때문
 
 ## votes(vote.py)

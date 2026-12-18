@@ -8,6 +8,7 @@ import Modal from '../components/Modal'
 import { formatDate } from '../lib/date'
 import { OFFICIAL_ACCOUNT_LABELS, type OfficialAccount } from '../lib/officialAccounts'
 import LinkifiedText from '../components/LinkifiedText'
+import { splitThreadLink } from '../lib/linkify'
 import OfficialList, { PAGE_SIZE } from '../components/OfficialList'
 
 interface OfficialItem {
@@ -113,6 +114,7 @@ export default function OfficialDetail() {
   if (loading) return <div className="card muted">불러오는 중...</div>
   if (error) return <div className="card muted warn">{error}</div>
   if (!item) return null
+  const { body, threadLink } = splitThreadLink(item.content)
 
   return (
     <div className="page-with-sidebar">
@@ -128,7 +130,7 @@ export default function OfficialDetail() {
 
           {!editing && (
             <>
-              <LinkifiedText text={item.content} />
+              {body && <LinkifiedText text={body} internalLinks />}
               {item.photo_links.length > 0 && (
                 <div className="official-photo-gallery">
                   {item.photo_links.map((url) => (
@@ -149,6 +151,7 @@ export default function OfficialDetail() {
                   ))}
                 </div>
               )}
+              {threadLink && <LinkifiedText text={threadLink} internalLinks />}
               <LinkPreview url={item.link} />
               {isAdmin && (
                 <div className="row">

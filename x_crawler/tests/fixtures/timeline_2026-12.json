@@ -1,0 +1,1784 @@
+{
+ "data": {
+  "user_result_by_screen_name": {
+   "id": "VXNlclJlc3VsdHM6MTM5MjMwMjIyNjc4MjA1MjM1NQ==",
+   "result": {
+    "__typename": "User",
+    "id": "VXNlcjoxMzkyMzAyMjI2NzgyMDUyMzU1",
+    "profile_user_originals_timeline": {
+     "id": "VGltZWxpbmU6CgDQE1Jzf59UYAMA",
+     "timeline": {
+      "id": "ProfileOriginalsProduct-Timeline",
+      "instructions": [
+       {
+        "__typename": "TimelinePinEntry",
+        "entry": {
+         "content": {
+          "__typename": "TimelineTimelineItem",
+          "client_event_info": {
+           "component": "pinned_tweets",
+           "element": "tweet"
+          },
+          "itemContent": {
+           "__isTimelineTimelineItemContent": "TimelineTweet",
+           "__typename": "TimelineTweet",
+           "display_type": "Tweet",
+           "social_context": {
+            "__isTimelineSocialContext": "TimelineGeneralContext",
+            "__typename": "TimelineGeneralContext",
+            "context_type": "Pin",
+            "text": "메인에 올림"
+           },
+           "tweet_results": {
+            "id": "VHdlZXRSZXN1bHRzOjIxMTIxMDY0Nzg4NjE3OTU2NTA=",
+            "rest_id": "2112106478861795650",
+            "result": {
+             "__isTweetResult": "Tweet",
+             "__typename": "Tweet",
+             "cashtag_attachments": [],
+             "conversation_muted": false,
+             "core": {
+              "user_results": {
+               "id": "VXNlclJlc3VsdHM6MTM5MjMwMjIyNjc4MjA1MjM1NQ==",
+               "result": {
+                "__typename": "User",
+                "avatar": {
+                 "image_url": "https://pbs.twimg.com/profile_images/2101687844540723200/ZpldyTIu_normal.jpg"
+                },
+                "core": {
+                 "name": "NMIXX",
+                 "screen_name": "NMIXX_official"
+                },
+                "follow_request_sent": false,
+                "id": "VXNlcjoxMzkyMzAyMjI2NzgyMDUyMzU1",
+                "identity_profile_labels_highlighted_label": {
+                 "label": {
+                  "badge": {
+                   "url": "https://pbs.twimg.com/profile_images/1653277586955567104/nYCA0ALv_bigger.png"
+                  },
+                  "description": "JYPnation",
+                  "url": {
+                   "url": "https://twitter.com/jypnation"
+                  },
+                  "user_label_display_type": "Badge",
+                  "user_label_type": "BusinessLabel"
+                 }
+                },
+                "location": {
+                 "location": ""
+                },
+                "parody_commentary_fan_label": "None",
+                "pinned_items": {
+                 "tweet_ids_str": [
+                  "2112106478861795650"
+                 ]
+                },
+                "privacy": {
+                 "protected": false
+                },
+                "profile_bio": {
+                 "description": "NMIXX 6th EP “Strange Muse” ➫ 2026.10.19 6PM (KST)"
+                },
+                "profile_image_shape": "Square",
+                "rest_id": "1392302226782052355",
+                "tweet_counts": {
+                 "tweets": 12036
+                },
+                "verification": {
+                 "is_blue_verified": true,
+                 "verified_type": "Business"
+                }
+               }
+              }
+             },
+             "counts": {
+              "bookmark_count": 725,
+              "favorite_count": 21229,
+              "quote_count": 1833,
+              "reply_count": 204,
+              "retweet_count": 9133
+             },
+             "details": {
+              "cashtag_entities": [],
+              "created_at_ms": 1792400400000,
+              "display_text_range": [
+               0,
+               127
+              ],
+              "full_text": "NMIXX(엔믹스) “긴 소원(Birthday Wish)” M/V\n\nhttps://t.co/MPCAO1fCyU \n\n#NMIXX #엔믹스 \n#Strange_Muse\n#긴소원 #BirthdayWish\n#긴소원_BirthdayWish https://t.co/nKSSbtYAVM",
+              "hashtag_entities": [
+               {
+                "indices": [
+                 64,
+                 70
+                ],
+                "text": "NMIXX"
+               },
+               {
+                "indices": [
+                 71,
+                 75
+                ],
+                "text": "엔믹스"
+               },
+               {
+                "indices": [
+                 77,
+                 90
+                ],
+                "text": "Strange_Muse"
+               },
+               {
+                "indices": [
+                 91,
+                 95
+                ],
+                "text": "긴소원"
+               },
+               {
+                "indices": [
+                 96,
+                 109
+                ],
+                "text": "BirthdayWish"
+               },
+               {
+                "indices": [
+                 110,
+                 127
+                ],
+                "text": "긴소원_BirthdayWish"
+               }
+              ],
+              "smarttags": []
+             },
+             "edit_control": {
+              "__typename": "EditControlInitial",
+              "edit_tweet_ids": [
+               "2112106478861795650"
+              ],
+              "editable_until_msecs": "1792404000000",
+              "edits_remaining": "5",
+              "is_edit_eligible": true
+             },
+             "grok_analysis_button": true,
+             "grok_annotations": {
+              "is_image_editable_by_grok": false
+             },
+             "grok_translated_post_with_availability": {
+              "__typename": "ApiGrokTranslateResponse",
+              "is_available": false
+             },
+             "id": "VHdlZXQ6MjExMjEwNjQ3ODg2MTc5NTY1MA==",
+             "legacy": {
+              "conversation_id_str": "2112106478861795650",
+              "entities": {
+               "media": [
+                {
+                 "expanded_url": "https://x.com/NMIXX_official/status/2112106478861795650/video/1"
+                }
+               ],
+               "urls": [
+                {
+                 "expanded_url": "https://youtu.be/roHWN9fL2SM"
+                }
+               ]
+              },
+              "lang": "ko",
+              "possibly_sensitive": false
+             },
+             "media_entities2": [
+              {
+               "__typename": "ApiMediaEntity",
+               "additional_media_info": {
+                "call_to_actions": {
+                 "watch_now": {
+                  "url": "https://youtu.be/roHWN9fL2SM"
+                 }
+                },
+                "description": "",
+                "monetizable": false,
+                "title": "NMIXX(엔믹스) “긴 소원(Birthday Wish)” M/V"
+               },
+               "allow_download_status": {
+                "allow_download": false
+               },
+               "expanded_url": "https://x.com/NMIXX_official/status/2112106478861795650/video/1",
+               "ext_media_availability": {
+                "status": "Available"
+               },
+               "ext_playlists": [],
+               "id_str": "2112029714290520064",
+               "indices": [
+                128,
+                151
+               ],
+               "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2112029714290520064/img/65e3iytGlg_pgZd7.jpg",
+               "original_info": {
+                "height": 742,
+                "width": 1080
+               },
+               "type": "video",
+               "video_info": {
+                "duration_millis": 209083,
+                "variants": [
+                 {
+                  "content_type": "application/x-mpegURL",
+                  "url": "https://video.twimg.com/amplify_video/2112029714290520064/pl/8Ic4PvBe8ORVqY4M.m3u8?tag=29"
+                 },
+                 {
+                  "bitrate": 256000,
+                  "content_type": "video/mp4",
+                  "url": "https://video.twimg.com/amplify_video/2112029714290520064/vid/avc1/392x270/n0WPdJxetWKLfkWF.mp4?tag=29"
+                 },
+                 {
+                  "bitrate": 832000,
+                  "content_type": "video/mp4",
+                  "url": "https://video.twimg.com/amplify_video/2112029714290520064/vid/avc1/522x360/AyBrevjJcUj9qEHh.mp4?tag=29"
+                 },
+                 {
+                  "bitrate": 2176000,
+                  "content_type": "video/mp4",
+                  "url": "https://video.twimg.com/amplify_video/2112029714290520064/vid/avc1/1080x742/E1yyARpSnQpCb2cN.mp4?tag=29"
+                 }
+                ]
+               }
+              }
+             ],
+             "mention_entities": [],
+             "quick_promote_eligibility": {
+              "eligibility": "IneligibleNotVerified"
+             },
+             "rest_id": "2112106478861795650",
+             "unmention_data": {
+              "id": "VW5tZW50aW9uczoKAAEdT7Wm8FvBQg8AAgoAAAAAAA=="
+             },
+             "url_entities": [
+              {
+               "__typename": "UrlsEntity",
+               "display_url": "youtu.be/roHWN9fL2SM",
+               "expanded_url": "https://youtu.be/roHWN9fL2SM",
+               "indices": [
+                38,
+                61
+               ],
+               "url": "https://t.co/MPCAO1fCyU"
+              }
+             ],
+             "views": {
+              "count": "1292513"
+             }
+            }
+           }
+          }
+         },
+         "entry_id": "tweet-2112106478861795650",
+         "sort_index": "2133789358803648489"
+        }
+       },
+       {
+        "__typename": "TimelineAddEntries",
+        "entries": [
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "client_event_info": {
+            "component": "organic_tweets",
+            "element": "tweet"
+           },
+           "itemContent": {
+            "__isTimelineTimelineItemContent": "TimelineTweet",
+            "__typename": "TimelineTweet",
+            "display_type": "Tweet",
+            "tweet_results": {
+             "id": "VHdlZXRSZXN1bHRzOjIxMzAyNzg4MzE1NzU3MDM4OTI=",
+             "rest_id": "2130278831575703892",
+             "result": {
+              "__isTweetResult": "Tweet",
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "conversation_muted": false,
+              "core": {
+               "user_results": {
+                "id": "VXNlclJlc3VsdHM6MTM5MjMwMjIyNjc4MjA1MjM1NQ==",
+                "result": {
+                 "__typename": "User",
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2101687844540723200/ZpldyTIu_normal.jpg"
+                 },
+                 "core": {
+                  "name": "NMIXX",
+                  "screen_name": "NMIXX_official"
+                 },
+                 "follow_request_sent": false,
+                 "id": "VXNlcjoxMzkyMzAyMjI2NzgyMDUyMzU1",
+                 "identity_profile_labels_highlighted_label": {
+                  "label": {
+                   "badge": {
+                    "url": "https://pbs.twimg.com/profile_images/1653277586955567104/nYCA0ALv_bigger.png"
+                   },
+                   "description": "JYPnation",
+                   "url": {
+                    "url": "https://twitter.com/jypnation"
+                   },
+                   "user_label_display_type": "Badge",
+                   "user_label_type": "BusinessLabel"
+                  }
+                 },
+                 "location": {
+                  "location": ""
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2112106478861795650"
+                  ]
+                 },
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "NMIXX 6th EP “Strange Muse” ➫ 2026.10.19 6PM (KST)"
+                 },
+                 "profile_image_shape": "Square",
+                 "rest_id": "1392302226782052355",
+                 "tweet_counts": {
+                  "tweets": 12036
+                 },
+                 "verification": {
+                  "is_blue_verified": true,
+                  "verified_type": "Business"
+                 }
+                }
+               }
+              },
+              "counts": {
+               "bookmark_count": 137,
+               "favorite_count": 4385,
+               "quote_count": 27,
+               "reply_count": 8,
+               "retweet_count": 713
+              },
+              "details": {
+               "cashtag_entities": [],
+               "created_at_ms": 1796733026000,
+               "display_text_range": [
+                0,
+                147
+               ],
+               "full_text": "[🎥] 봤니? shOOg shOOg shOOg 👀\n\nhttps://t.co/pZiTvpU9kz\n\n#NMIXX #엔믹스 \n#지우 #JIWOO\n#규진 #KYUJIN\n#OO\n#NMIXX_WinterSpecialAlbum\n#NMIXX_Winter_Special_Album https://t.co/ojPAVPvKyH",
+               "hashtag_entities": [
+                {
+                 "indices": [
+                  54,
+                  60
+                 ],
+                 "text": "NMIXX"
+                },
+                {
+                 "indices": [
+                  61,
+                  65
+                 ],
+                 "text": "엔믹스"
+                },
+                {
+                 "indices": [
+                  67,
+                  70
+                 ],
+                 "text": "지우"
+                },
+                {
+                 "indices": [
+                  71,
+                  77
+                 ],
+                 "text": "JIWOO"
+                },
+                {
+                 "indices": [
+                  78,
+                  81
+                 ],
+                 "text": "규진"
+                },
+                {
+                 "indices": [
+                  82,
+                  89
+                 ],
+                 "text": "KYUJIN"
+                },
+                {
+                 "indices": [
+                  90,
+                  93
+                 ],
+                 "text": "OO"
+                },
+                {
+                 "indices": [
+                  94,
+                  119
+                 ],
+                 "text": "NMIXX_WinterSpecialAlbum"
+                },
+                {
+                 "indices": [
+                  120,
+                  147
+                 ],
+                 "text": "NMIXX_Winter_Special_Album"
+                }
+               ],
+               "smarttags": []
+              },
+              "edit_control": {
+               "__typename": "EditControlInitial",
+               "edit_tweet_ids": [
+                "2130278831575703892"
+               ],
+               "editable_until_msecs": "1796736626000",
+               "edits_remaining": "5",
+               "is_edit_eligible": true
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {
+               "is_image_editable_by_grok": true
+              },
+              "grok_translated_post_with_availability": {
+               "__typename": "ApiGrokTranslateResponse",
+               "is_available": false
+              },
+              "id": "VHdlZXQ6MjEzMDI3ODgzMTU3NTcwMzg5Mg==",
+              "legacy": {
+               "conversation_id_str": "2130278831575703892",
+               "entities": {
+                "media": [
+                 {
+                  "expanded_url": "https://x.com/NMIXX_official/status/2130278831575703892/video/1"
+                 }
+                ],
+                "urls": [
+                 {
+                  "expanded_url": "https://vt.tiktok.com/ZSsEbxDNV/"
+                 }
+                ]
+               },
+               "lang": "ko",
+               "possibly_sensitive": false
+              },
+              "media_entities2": [
+               {
+                "__typename": "ApiMediaEntity",
+                "additional_media_info": {
+                 "monetizable": false
+                },
+                "allow_download_status": {
+                 "allow_download": true
+                },
+                "expanded_url": "https://x.com/NMIXX_official/status/2130278831575703892/video/1",
+                "ext_media_availability": {
+                 "status": "Available"
+                },
+                "ext_playlists": [],
+                "id_str": "2130278731642220544",
+                "indices": [
+                 148,
+                 171
+                ],
+                "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2130278731642220544/img/9Y_JsxO6JA_SCOsc.jpg",
+                "original_info": {
+                 "height": 3840,
+                 "width": 2160
+                },
+                "type": "video",
+                "video_info": {
+                 "duration_millis": 13467,
+                 "variants": [
+                  {
+                   "content_type": "application/x-mpegURL",
+                   "url": "https://video.twimg.com/amplify_video/2130278731642220544/pl/ynWjusOWAIvoLLnv.m3u8?tag=29&v=cfc"
+                  },
+                  {
+                   "bitrate": 632000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/2130278731642220544/vid/avc1/320x568/sY8gEL2wjOH8PjJJ.mp4?tag=29"
+                  },
+                  {
+                   "bitrate": 950000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/2130278731642220544/vid/avc1/480x852/ZNQdzAXJnKQhcI-T.mp4?tag=29"
+                  },
+                  {
+                   "bitrate": 2176000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/2130278731642220544/vid/avc1/720x1280/Q95UQ-z28plbbGHU.mp4?tag=29"
+                  },
+                  {
+                   "bitrate": 10368000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/2130278731642220544/vid/avc1/1080x1920/2cIpIzoGYUDVqNb-.mp4?tag=29"
+                  },
+                  {
+                   "bitrate": 25128000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/2130278731642220544/vid/avc1/2160x3840/O9i-vP5-nEovmqh_.mp4?tag=29"
+                  }
+                 ]
+                }
+               }
+              ],
+              "mention_entities": [],
+              "quick_promote_eligibility": {
+               "eligibility": "IneligibleNotVerified"
+              },
+              "rest_id": "2130278831575703892",
+              "unmention_data": {
+               "id": "VW5tZW50aW9uczoKAAEdkEVPhJqhVA8AAgoAAAAAAA=="
+              },
+              "url_entities": [
+               {
+                "__typename": "UrlsEntity",
+                "display_url": "vt.tiktok.com/ZSsEbxDNV/",
+                "expanded_url": "https://vt.tiktok.com/ZSsEbxDNV/",
+                "indices": [
+                 29,
+                 52
+                ],
+                "url": "https://t.co/pZiTvpU9kz"
+               }
+              ],
+              "views": {
+               "count": "69972"
+              }
+             }
+            }
+           }
+          },
+          "entry_id": "tweet-2130278831575703892",
+          "sort_index": "2133789358803648488"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "client_event_info": {
+            "component": "organic_tweets",
+            "element": "tweet"
+           },
+           "itemContent": {
+            "__isTimelineTimelineItemContent": "TimelineTweet",
+            "__typename": "TimelineTweet",
+            "display_type": "Tweet",
+            "tweet_results": {
+             "id": "VHdlZXRSZXN1bHRzOjIxMzAxMDUwOTI4NDYzMzgyMzI=",
+             "rest_id": "2130105092846338232",
+             "result": {
+              "__isTweetResult": "Tweet",
+              "__typename": "Tweet",
+              "card": {
+               "__typename": "Card",
+               "id": "Q2FyZDpodHRwczovL3QuY28vakt2V0hQVmNteQ==",
+               "legacy": {
+                "__typename": "LegacyCard",
+                "binding_values": [
+                 {
+                  "key": "photo_image_full_size_large",
+                  "value": {
+                   "image_value": {
+                    "height": 419,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=jpg&name=800x419",
+                    "width": 800
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "thumbnail_image",
+                  "value": {
+                   "image_value": {
+                    "height": 150,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=jpg&name=280x150",
+                    "width": 217
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "domain",
+                  "value": {
+                   "string_value": "m.entertain.naver.com",
+                   "type": "STRING"
+                  }
+                 },
+                 {
+                  "key": "thumbnail_image_large",
+                  "value": {
+                   "image_value": {
+                    "height": 290,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=jpg&name=420x420_1",
+                    "width": 420
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "summary_photo_image_small",
+                  "value": {
+                   "image_value": {
+                    "height": 202,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=jpg&name=386x202",
+                    "width": 386
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "thumbnail_image_original",
+                  "value": {
+                   "image_value": {
+                    "height": 829,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=jpg&name=orig",
+                    "width": 1200
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "photo_image_full_size_small",
+                  "value": {
+                   "image_value": {
+                    "height": 202,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=jpg&name=386x202",
+                    "width": 386
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "summary_photo_image_large",
+                  "value": {
+                   "image_value": {
+                    "height": 419,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=jpg&name=800x419",
+                    "width": 800
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "thumbnail_image_small",
+                  "value": {
+                   "image_value": {
+                    "height": 69,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=jpg&name=100x100",
+                    "width": 100
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "thumbnail_image_x_large",
+                  "value": {
+                   "image_value": {
+                    "height": 829,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=png&name=2048x2048_2_exp",
+                    "width": 1200
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "photo_image_full_size_original",
+                  "value": {
+                   "image_value": {
+                    "height": 829,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=jpg&name=orig",
+                    "width": 1200
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "vanity_url",
+                  "value": {
+                   "string_value": "m.entertain.naver.com",
+                   "type": "STRING"
+                  }
+                 },
+                 {
+                  "key": "photo_image_full_size",
+                  "value": {
+                   "image_value": {
+                    "height": 314,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=jpg&name=600x314",
+                    "width": 600
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "thumbnail_image_color",
+                  "value": {
+                   "type": "IMAGE_COLOR"
+                  }
+                 },
+                 {
+                  "key": "title",
+                  "value": {
+                   "string_value": "'AAA 대상' 엔믹스, 대세 입증했다..\"앞으로 더욱 성장할게요\"",
+                   "type": "STRING"
+                  }
+                 },
+                 {
+                  "key": "summary_photo_image_color",
+                  "value": {
+                   "type": "IMAGE_COLOR"
+                  }
+                 },
+                 {
+                  "key": "summary_photo_image_x_large",
+                  "value": {
+                   "image_value": {
+                    "height": 829,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=png&name=2048x2048_2_exp",
+                    "width": 1200
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "summary_photo_image",
+                  "value": {
+                   "image_value": {
+                    "height": 314,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=jpg&name=600x314",
+                    "width": 600
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "photo_image_full_size_color",
+                  "value": {
+                   "type": "IMAGE_COLOR"
+                  }
+                 },
+                 {
+                  "key": "photo_image_full_size_x_large",
+                  "value": {
+                   "image_value": {
+                    "height": 829,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=png&name=2048x2048_2_exp",
+                    "width": 1200
+                   },
+                   "type": "IMAGE"
+                  }
+                 },
+                 {
+                  "key": "card_url",
+                  "value": {
+                   "string_value": "https://t.co/jKvWHPVcmy",
+                   "type": "STRING"
+                  }
+                 },
+                 {
+                  "key": "summary_photo_image_original",
+                  "value": {
+                   "image_value": {
+                    "height": 829,
+                    "url": "https://pbs.twimg.com/card_img/2132767086061531136/eiu9JIsj?format=jpg&name=orig",
+                    "width": 1200
+                   },
+                   "type": "IMAGE"
+                  }
+                 }
+                ],
+                "name": "summary_large_image",
+                "url": "https://t.co/jKvWHPVcmy"
+               }
+              },
+              "cashtag_attachments": [],
+              "conversation_muted": false,
+              "core": {
+               "user_results": {
+                "id": "VXNlclJlc3VsdHM6MTM5MjMwMjIyNjc4MjA1MjM1NQ==",
+                "result": {
+                 "__typename": "User",
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2101687844540723200/ZpldyTIu_normal.jpg"
+                 },
+                 "core": {
+                  "name": "NMIXX",
+                  "screen_name": "NMIXX_official"
+                 },
+                 "follow_request_sent": false,
+                 "id": "VXNlcjoxMzkyMzAyMjI2NzgyMDUyMzU1",
+                 "identity_profile_labels_highlighted_label": {
+                  "label": {
+                   "badge": {
+                    "url": "https://pbs.twimg.com/profile_images/1653277586955567104/nYCA0ALv_bigger.png"
+                   },
+                   "description": "JYPnation",
+                   "url": {
+                    "url": "https://twitter.com/jypnation"
+                   },
+                   "user_label_display_type": "Badge",
+                   "user_label_type": "BusinessLabel"
+                  }
+                 },
+                 "location": {
+                  "location": ""
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2112106478861795650"
+                  ]
+                 },
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "NMIXX 6th EP “Strange Muse” ➫ 2026.10.19 6PM (KST)"
+                 },
+                 "profile_image_shape": "Square",
+                 "rest_id": "1392302226782052355",
+                 "tweet_counts": {
+                  "tweets": 12036
+                 },
+                 "verification": {
+                  "is_blue_verified": true,
+                  "verified_type": "Business"
+                 }
+                }
+               }
+              },
+              "counts": {
+               "bookmark_count": 46,
+               "favorite_count": 2865,
+               "quote_count": 13,
+               "reply_count": 7,
+               "retweet_count": 336
+              },
+              "details": {
+               "cashtag_entities": [],
+               "created_at_ms": 1796691604000,
+               "display_text_range": [
+                0,
+                79
+               ],
+               "full_text": "[📰] 'AAA 대상' 엔믹스, 대세 입증했다..\"앞으로 더욱 성장할게요\"\n\nhttps://t.co/jKvWHPVcmy\n\n#NMIXX #엔믹스",
+               "hashtag_entities": [
+                {
+                 "indices": [
+                  68,
+                  74
+                 ],
+                 "text": "NMIXX"
+                },
+                {
+                 "indices": [
+                  75,
+                  79
+                 ],
+                 "text": "엔믹스"
+                }
+               ],
+               "smarttags": []
+              },
+              "edit_control": {
+               "__typename": "EditControlInitial",
+               "edit_tweet_ids": [
+                "2130105092846338232"
+               ],
+               "editable_until_msecs": "1796695204000",
+               "edits_remaining": "5",
+               "is_edit_eligible": true
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {
+               "is_image_editable_by_grok": false
+              },
+              "grok_translated_post_with_availability": {
+               "__typename": "ApiGrokTranslateResponse",
+               "is_available": false
+              },
+              "id": "VHdlZXQ6MjEzMDEwNTA5Mjg0NjMzODIzMg==",
+              "legacy": {
+               "conversation_id_str": "2130105092846338232",
+               "entities": {
+                "urls": [
+                 {
+                  "expanded_url": "https://naver.me/FOROtB5B"
+                 }
+                ]
+               },
+               "lang": "ko",
+               "possibly_sensitive": false
+              },
+              "media_entities2": [],
+              "mention_entities": [],
+              "quick_promote_eligibility": {
+               "eligibility": "IneligibleNotVerified"
+              },
+              "rest_id": "2130105092846338232",
+              "unmention_data": {
+               "id": "VW5tZW50aW9uczoKAAEdj6dL0VtAuA8AAgoAAAAAAA=="
+              },
+              "url_entities": [
+               {
+                "__typename": "UrlsEntity",
+                "display_url": "naver.me/FOROtB5B",
+                "expanded_url": "https://naver.me/FOROtB5B",
+                "indices": [
+                 43,
+                 66
+                ],
+                "url": "https://t.co/jKvWHPVcmy"
+               }
+              ],
+              "views": {
+               "count": "59579"
+              }
+             }
+            }
+           }
+          },
+          "entry_id": "tweet-2130105092846338232",
+          "sort_index": "2133789358803648484"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "client_event_info": {
+            "component": "organic_tweets",
+            "element": "tweet"
+           },
+           "itemContent": {
+            "__isTimelineTimelineItemContent": "TimelineTweet",
+            "__typename": "TimelineTweet",
+            "display_type": "Tweet",
+            "tweet_results": {
+             "id": "VHdlZXRSZXN1bHRzOjIxMjk3NzQ4NjYyMzY5MTU3MzA=",
+             "rest_id": "2129774866236915730",
+             "result": {
+              "__isTweetResult": "Tweet",
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "conversation_muted": false,
+              "core": {
+               "user_results": {
+                "id": "VXNlclJlc3VsdHM6MTM5MjMwMjIyNjc4MjA1MjM1NQ==",
+                "result": {
+                 "__typename": "User",
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2101687844540723200/ZpldyTIu_normal.jpg"
+                 },
+                 "core": {
+                  "name": "NMIXX",
+                  "screen_name": "NMIXX_official"
+                 },
+                 "follow_request_sent": false,
+                 "id": "VXNlcjoxMzkyMzAyMjI2NzgyMDUyMzU1",
+                 "identity_profile_labels_highlighted_label": {
+                  "label": {
+                   "badge": {
+                    "url": "https://pbs.twimg.com/profile_images/1653277586955567104/nYCA0ALv_bigger.png"
+                   },
+                   "description": "JYPnation",
+                   "url": {
+                    "url": "https://twitter.com/jypnation"
+                   },
+                   "user_label_display_type": "Badge",
+                   "user_label_type": "BusinessLabel"
+                  }
+                 },
+                 "location": {
+                  "location": ""
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2112106478861795650"
+                  ]
+                 },
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "NMIXX 6th EP “Strange Muse” ➫ 2026.10.19 6PM (KST)"
+                 },
+                 "profile_image_shape": "Square",
+                 "rest_id": "1392302226782052355",
+                 "tweet_counts": {
+                  "tweets": 12036
+                 },
+                 "verification": {
+                  "is_blue_verified": true,
+                  "verified_type": "Business"
+                 }
+                }
+               }
+              },
+              "counts": {
+               "bookmark_count": 248,
+               "favorite_count": 7873,
+               "quote_count": 500,
+               "reply_count": 33,
+               "retweet_count": 2333
+              },
+              "details": {
+               "cashtag_entities": [],
+               "created_at_ms": 1796612872000,
+               "display_text_range": [
+                0,
+                255
+               ],
+               "full_text": "[🎧] NMIXX &lt;Winter Special Album&gt; 발매 안내\n\nMelon ➫ https://t.co/6bn50wSNQR\nFLO ➫ https://t.co/gEyacWVFWD\ngenie ➫ https://t.co/GePWjBKCMe\nBugs ➫ https://t.co/by6cs1HZmn\nVIBE ➫ https://t.co/cEBCYH7eIn\nYouTube Music ➫ https://t.co/mK3fDWb6rD\nApple Music ➫ https://t.co/IrYy3kdHFQ",
+               "hashtag_entities": [],
+               "smarttags": []
+              },
+              "edit_control": {
+               "__typename": "EditControlInitial",
+               "edit_tweet_ids": [
+                "2129774866236915730"
+               ],
+               "editable_until_msecs": "1796616472000",
+               "edits_remaining": "5",
+               "is_edit_eligible": true
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {
+               "is_image_editable_by_grok": true
+              },
+              "grok_translated_post_with_availability": {
+               "__typename": "ApiGrokTranslateResponse",
+               "is_available": false
+              },
+              "id": "VHdlZXQ6MjEyOTc3NDg2NjIzNjkxNTczMA==",
+              "legacy": {
+               "conversation_id_str": "2129774866236915730",
+               "entities": {
+                "media": [
+                 {
+                  "expanded_url": "https://x.com/NMIXX_official/status/2129774866236915730/photo/1"
+                 }
+                ],
+                "urls": [
+                 {
+                  "expanded_url": "https://bit.ly/4kXNXn0"
+                 },
+                 {
+                  "expanded_url": "https://bit.ly/4jqX1hG"
+                 },
+                 {
+                  "expanded_url": "https://bit.ly/3Vft6kR"
+                 },
+                 {
+                  "expanded_url": "https://bit.ly/4kRwgWd"
+                 },
+                 {
+                  "expanded_url": "https://bit.ly/49KK0ep"
+                 },
+                 {
+                  "expanded_url": "https://bit.ly/3YboMUu"
+                 }
+                ]
+               },
+               "lang": "en",
+               "possibly_sensitive": false
+              },
+              "media_entities2": [
+               {
+                "__typename": "ApiMediaEntity",
+                "allow_download_status": {
+                 "allow_download": true
+                },
+                "expanded_url": "https://x.com/NMIXX_official/status/2129774866236915730/photo/1",
+                "ext_media_availability": {
+                 "status": "Available"
+                },
+                "ext_playlists": [],
+                "features": {},
+                "id_str": "2129774576754417664",
+                "indices": [
+                 256,
+                 279
+                ],
+                "media_url_https": "https://pbs.twimg.com/media/HY56sYsa4AAsvTQ.jpg",
+                "original_info": {
+                 "height": 3000,
+                 "width": 3000
+                },
+                "type": "photo"
+               }
+              ],
+              "mention_entities": [],
+              "note_tweet": {
+               "is_expandable": true,
+               "note_tweet_results": {
+                "id": "Tm90ZVR3ZWV0UmVzdWx0czoyMTI5Nzc0ODY2MDkwMDUzNjMy",
+                "result": {
+                 "__typename": "NoteTweet",
+                 "entity_set": {
+                  "hashtags": [
+                   {
+                    "indices": [
+                     309,
+                     315
+                    ],
+                    "text": "NMIXX"
+                   },
+                   {
+                    "indices": [
+                     316,
+                     320
+                    ],
+                    "text": "엔믹스"
+                   },
+                   {
+                    "indices": [
+                     321,
+                     346
+                    ],
+                    "text": "NMIXX_WinterSpecialAlbum"
+                   },
+                   {
+                    "indices": [
+                     347,
+                     374
+                    ],
+                    "text": "NMIXX_Winter_Special_Album"
+                   }
+                  ],
+                  "smarttags": [],
+                  "symbols": [],
+                  "urls": [
+                   {
+                    "display_url": "bit.ly/4kXNXn0",
+                    "expanded_url": "https://bit.ly/4kXNXn0",
+                    "indices": [
+                     48,
+                     71
+                    ],
+                    "url": "https://t.co/ORVjM031W0"
+                   },
+                   {
+                    "display_url": "bit.ly/4jqX1hG",
+                    "expanded_url": "https://bit.ly/4jqX1hG",
+                    "indices": [
+                     78,
+                     101
+                    ],
+                    "url": "https://t.co/gzXbR92VRS"
+                   },
+                   {
+                    "display_url": "bit.ly/3Vft6kR",
+                    "expanded_url": "https://bit.ly/3Vft6kR",
+                    "indices": [
+                     110,
+                     133
+                    ],
+                    "url": "https://t.co/KK8edbt6dx"
+                   },
+                   {
+                    "display_url": "bit.ly/4kRwgWd",
+                    "expanded_url": "https://bit.ly/4kRwgWd",
+                    "indices": [
+                     141,
+                     164
+                    ],
+                    "url": "https://t.co/ABQMVL6MCo"
+                   },
+                   {
+                    "display_url": "bit.ly/49KK0ep",
+                    "expanded_url": "https://bit.ly/49KK0ep",
+                    "indices": [
+                     172,
+                     195
+                    ],
+                    "url": "https://t.co/3gFwBdLpIw"
+                   },
+                   {
+                    "display_url": "bit.ly/3YboMUu",
+                    "expanded_url": "https://bit.ly/3YboMUu",
+                    "indices": [
+                     212,
+                     235
+                    ],
+                    "url": "https://t.co/RpznKZOxRz"
+                   },
+                   {
+                    "display_url": "bit.ly/4jYQvzl",
+                    "expanded_url": "https://bit.ly/4jYQvzl",
+                    "indices": [
+                     250,
+                     273
+                    ],
+                    "url": "https://t.co/eeAzJ8ESye"
+                   },
+                   {
+                    "display_url": "bit.ly/4AqLtln",
+                    "expanded_url": "https://bit.ly/4AqLtln",
+                    "indices": [
+                     284,
+                     307
+                    ],
+                    "url": "https://t.co/xlX6TaYITg"
+                   }
+                  ],
+                  "user_mentions": []
+                 },
+                 "id": "Tm90ZVR3ZWV0OjIxMjk3NzQ4NjYwOTAwNTM2MzI=",
+                 "text": "[🎧] NMIXX <Winter Special Album> 발매 안내\n\nMelon ➫ https://t.co/ORVjM031W0\nFLO ➫ https://t.co/gzXbR92VRS\ngenie ➫ https://t.co/KK8edbt6dx\nBugs ➫ https://t.co/ABQMVL6MCo\nVIBE ➫ https://t.co/3gFwBdLpIw\nYouTube Music ➫ https://t.co/RpznKZOxRz\nApple Music ➫ https://t.co/eeAzJ8ESye\nSpotify ➫ https://t.co/xlX6TaYITg\n\n#NMIXX #엔믹스\n#NMIXX_WinterSpecialAlbum\n#NMIXX_Winter_Special_Album"
+                }
+               }
+              },
+              "quick_promote_eligibility": {
+               "eligibility": "IneligibleNotVerified"
+              },
+              "rest_id": "2129774866236915730",
+              "unmention_data": {
+               "id": "VW5tZW50aW9uczoKAAEdjnr08ZtAEg8AAgoAAAAAAA=="
+              },
+              "url_entities": [
+               {
+                "__typename": "UrlsEntity",
+                "display_url": "bit.ly/4kXNXn0",
+                "expanded_url": "https://bit.ly/4kXNXn0",
+                "indices": [
+                 54,
+                 77
+                ],
+                "url": "https://t.co/6bn50wSNQR"
+               },
+               {
+                "__typename": "UrlsEntity",
+                "display_url": "bit.ly/4jqX1hG",
+                "expanded_url": "https://bit.ly/4jqX1hG",
+                "indices": [
+                 84,
+                 107
+                ],
+                "url": "https://t.co/gEyacWVFWD"
+               },
+               {
+                "__typename": "UrlsEntity",
+                "display_url": "bit.ly/3Vft6kR",
+                "expanded_url": "https://bit.ly/3Vft6kR",
+                "indices": [
+                 116,
+                 139
+                ],
+                "url": "https://t.co/GePWjBKCMe"
+               },
+               {
+                "__typename": "UrlsEntity",
+                "display_url": "bit.ly/4kRwgWd",
+                "expanded_url": "https://bit.ly/4kRwgWd",
+                "indices": [
+                 147,
+                 170
+                ],
+                "url": "https://t.co/by6cs1HZmn"
+               },
+               {
+                "__typename": "UrlsEntity",
+                "display_url": "bit.ly/49KK0ep",
+                "expanded_url": "https://bit.ly/49KK0ep",
+                "indices": [
+                 178,
+                 201
+                ],
+                "url": "https://t.co/cEBCYH7eIn"
+               },
+               {
+                "__typename": "UrlsEntity",
+                "display_url": "bit.ly/3YboMUu",
+                "expanded_url": "https://bit.ly/3YboMUu",
+                "indices": [
+                 218,
+                 241
+                ],
+                "url": "https://t.co/mK3fDWb6rD"
+               }
+              ],
+              "views": {
+               "count": "239811"
+              }
+             }
+            }
+           }
+          },
+          "entry_id": "tweet-2129774866236915730",
+          "sort_index": "2133789358803648480"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "client_event_info": {
+            "component": "organic_tweets",
+            "element": "tweet"
+           },
+           "itemContent": {
+            "__isTimelineTimelineItemContent": "TimelineTweet",
+            "__typename": "TimelineTweet",
+            "display_type": "Tweet",
+            "tweet_results": {
+             "id": "VHdlZXRSZXN1bHRzOjIxMjk1OTA0MzUyMzIzMzM5NTE=",
+             "rest_id": "2129590435232333951",
+             "result": {
+              "__isTweetResult": "Tweet",
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "conversation_muted": false,
+              "core": {
+               "user_results": {
+                "id": "VXNlclJlc3VsdHM6MTM5MjMwMjIyNjc4MjA1MjM1NQ==",
+                "result": {
+                 "__typename": "User",
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2101687844540723200/ZpldyTIu_normal.jpg"
+                 },
+                 "core": {
+                  "name": "NMIXX",
+                  "screen_name": "NMIXX_official"
+                 },
+                 "follow_request_sent": false,
+                 "id": "VXNlcjoxMzkyMzAyMjI2NzgyMDUyMzU1",
+                 "identity_profile_labels_highlighted_label": {
+                  "label": {
+                   "badge": {
+                    "url": "https://pbs.twimg.com/profile_images/1653277586955567104/nYCA0ALv_bigger.png"
+                   },
+                   "description": "JYPnation",
+                   "url": {
+                    "url": "https://twitter.com/jypnation"
+                   },
+                   "user_label_display_type": "Badge",
+                   "user_label_type": "BusinessLabel"
+                  }
+                 },
+                 "location": {
+                  "location": ""
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2112106478861795650"
+                  ]
+                 },
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "NMIXX 6th EP “Strange Muse” ➫ 2026.10.19 6PM (KST)"
+                 },
+                 "profile_image_shape": "Square",
+                 "rest_id": "1392302226782052355",
+                 "tweet_counts": {
+                  "tweets": 12036
+                 },
+                 "verification": {
+                  "is_blue_verified": true,
+                  "verified_type": "Business"
+                 }
+                }
+               }
+              },
+              "counts": {
+               "bookmark_count": 591,
+               "favorite_count": 14113,
+               "quote_count": 216,
+               "reply_count": 101,
+               "retweet_count": 3312
+              },
+              "details": {
+               "cashtag_entities": [],
+               "created_at_ms": 1796568900000,
+               "display_text_range": [
+                0,
+                225
+               ],
+               "full_text": "[📸] 2026 Asia Artist Awards in Kaohsiung\n\nˏˋ°•*⁀➷🤍🏆\nAAA POPULARITY AWARD\nAAA BEST VOCAL PERFORMANCE \nAAA GRAND PRIZE - PERFORMANCE OF THE YEAR\n\n저희 NMIXX가 지치지 않고 달릴 수 있는 건 따뜻하게 응원해주고 사랑해주는 NSWER 덕분인 것 같아요.\n2026년의 마무리를 함께할 수 있어 https://t.co/qGJYygBUiG",
+               "hashtag_entities": [],
+               "smarttags": []
+              },
+              "edit_control": {
+               "__typename": "EditControlInitial",
+               "edit_tweet_ids": [
+                "2129590435232333951"
+               ],
+               "editable_until_msecs": "1796572500000",
+               "edits_remaining": "5",
+               "is_edit_eligible": true
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {
+               "is_image_editable_by_grok": true
+              },
+              "grok_translated_post_with_availability": {
+               "__typename": "ApiGrokTranslateResponse",
+               "is_available": false
+              },
+              "id": "VHdlZXQ6MjEyOTU5MDQzNTIzMjMzMzk1MQ==",
+              "legacy": {
+               "conversation_id_str": "2129590435232333951",
+               "entities": {
+                "media": [
+                 {
+                  "expanded_url": "https://x.com/NMIXX_official/status/2129590435232333951/photo/1"
+                 },
+                 {
+                  "expanded_url": "https://x.com/NMIXX_official/status/2129590435232333951/photo/2"
+                 },
+                 {
+                  "expanded_url": "https://x.com/NMIXX_official/status/2129590435232333951/photo/3"
+                 }
+                ]
+               },
+               "lang": "ko",
+               "possibly_sensitive": false
+              },
+              "media_entities2": [
+               {
+                "__typename": "ApiMediaEntity",
+                "allow_download_status": {
+                 "allow_download": true
+                },
+                "expanded_url": "https://x.com/NMIXX_official/status/2129590435232333951/photo/1",
+                "ext_media_availability": {
+                 "status": "Available"
+                },
+                "ext_playlists": [],
+                "features": {},
+                "id_str": "2129589737455570944",
+                "indices": [
+                 226,
+                 249
+                ],
+                "media_url_https": "https://pbs.twimg.com/media/HY3SlUpbUAAyrLF.jpg",
+                "original_info": {
+                 "height": 3072,
+                 "width": 4096
+                },
+                "type": "photo"
+               },
+               {
+                "__typename": "ApiMediaEntity",
+                "allow_download_status": {
+                 "allow_download": true
+                },
+                "expanded_url": "https://x.com/NMIXX_official/status/2129590435232333951/photo/2",
+                "ext_media_availability": {
+                 "status": "Available"
+                },
+                "ext_playlists": [],
+                "features": {},
+                "id_str": "2129589737434599424",
+                "indices": [
+                 226,
+                 249
+                ],
+                "media_url_https": "https://pbs.twimg.com/media/HY3SlUkbUAAVjMv.jpg",
+                "original_info": {
+                 "height": 4032,
+                 "width": 3024
+                },
+                "type": "photo"
+               },
+               {
+                "__typename": "ApiMediaEntity",
+                "allow_download_status": {
+                 "allow_download": true
+                },
+                "expanded_url": "https://x.com/NMIXX_official/status/2129590435232333951/photo/3",
+                "ext_media_availability": {
+                 "status": "Available"
+                },
+                "ext_playlists": [],
+                "features": {},
+                "id_str": "2129589737451380738",
+                "indices": [
+                 226,
+                 249
+                ],
+                "media_url_https": "https://pbs.twimg.com/media/HY3SlUobYAIoGgx.jpg",
+                "original_info": {
+                 "height": 3024,
+                 "width": 4032
+                },
+                "type": "photo"
+               }
+              ],
+              "mention_entities": [],
+              "note_tweet": {
+               "is_expandable": true,
+               "note_tweet_results": {
+                "id": "Tm90ZVR3ZWV0UmVzdWx0czoyMTI5NTkwNDM1MTYwOTI4MjU2",
+                "result": {
+                 "__typename": "NoteTweet",
+                 "entity_set": {
+                  "hashtags": [
+                   {
+                    "indices": [
+                     308,
+                     314
+                    ],
+                    "text": "NMIXX"
+                   },
+                   {
+                    "indices": [
+                     315,
+                     319
+                    ],
+                    "text": "엔믹스"
+                   },
+                   {
+                    "indices": [
+                     320,
+                     324
+                    ],
+                    "text": "AAA"
+                   },
+                   {
+                    "indices": [
+                     325,
+                     340
+                    ],
+                    "text": "AAAinKaohsiung"
+                   }
+                  ],
+                  "smarttags": [],
+                  "symbols": [],
+                  "urls": [],
+                  "user_mentions": []
+                 },
+                 "id": "Tm90ZVR3ZWV0OjIxMjk1OTA0MzUxNjA5MjgyNTY=",
+                 "text": "[📸] 2026 Asia Artist Awards in Kaohsiung\n\nˏˋ°•*⁀➷🤍🏆\nAAA POPULARITY AWARD\nAAA BEST VOCAL PERFORMANCE \nAAA GRAND PRIZE - PERFORMANCE OF THE YEAR\n\n저희 NMIXX가 지치지 않고 달릴 수 있는 건 따뜻하게 응원해주고 사랑해주는 NSWER 덕분인 것 같아요.\n2026년의 마무리를 함께할 수 있어 영광이고, 남은 2026년도 멋있게 마무리할 수 있도록 계속해서 응원하고 지켜봐 주세요.\n\nNSWER, 다시 한 번 감사합니다. 항상 사랑해요!\n\n#NMIXX #엔믹스\n#AAA #AAAinKaohsiung"
+                }
+               }
+              },
+              "quick_promote_eligibility": {
+               "eligibility": "IneligibleNotVerified"
+              },
+              "rest_id": "2129590435232333951",
+              "unmention_data": {
+               "id": "VW5tZW50aW9uczoKAAEdjdM3wRfAfw8AAgoAAAAAAA=="
+              },
+              "url_entities": [],
+              "views": {
+               "count": "179102"
+              }
+             }
+            }
+           }
+          },
+          "entry_id": "tweet-2129590435232333951",
+          "sort_index": "2133789358803648478"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "client_event_info": {
+            "component": "organic_tweets",
+            "element": "tweet"
+           },
+           "itemContent": {
+            "__isTimelineTimelineItemContent": "TimelineTweet",
+            "__typename": "TimelineTweet",
+            "display_type": "Tweet",
+            "tweet_results": {
+             "id": "VHdlZXRSZXN1bHRzOjIxMzAyNzg4MzE1NzU3MDM4OTI=",
+             "rest_id": "2130278831575703892",
+             "result": {
+              "__isTweetResult": "Tweet",
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "conversation_muted": false,
+              "core": {
+               "user_results": {
+                "id": "VXNlclJlc3VsdHM6MTcyMTc3NDA5MDM1MTIyNjg4MA==",
+                "result": {
+                 "__typename": "User",
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2101687946164506624/WLZNKvkK_normal.jpg"
+                 },
+                 "core": {
+                  "name": "NMIXX",
+                  "screen_name": "WE_NMIXX"
+                 },
+                 "follow_request_sent": false,
+                 "id": "VXNlcjoxNzIxNzc0MDkwMzUxMjI2ODgw",
+                 "identity_profile_labels_highlighted_label": {
+                  "label": {
+                   "badge": {
+                    "url": "https://pbs.twimg.com/profile_images/1653277586955567104/nYCA0ALv_bigger.png"
+                   },
+                   "description": "JYPnation",
+                   "url": {
+                    "url": "https://twitter.com/jypnation"
+                   },
+                   "user_label_display_type": "Badge",
+                   "user_label_type": "BusinessLabel"
+                  }
+                 },
+                 "location": {
+                  "location": ""
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "NMIXX MEMBER’S Official X 🏹"
+                 },
+                 "profile_image_shape": "Square",
+                 "rest_id": "1721774090351226880",
+                 "tweet_counts": {
+                  "tweets": 967
+                 },
+                 "verification": {
+                  "is_blue_verified": true,
+                  "verified_type": "Business"
+                 }
+                }
+               }
+              },
+              "counts": {
+               "bookmark_count": 279,
+               "favorite_count": 5760,
+               "quote_count": 367,
+               "reply_count": 24,
+               "retweet_count": 1119
+              },
+              "details": {
+               "cashtag_entities": [],
+               "created_at_ms": 1776067411000,
+               "display_text_range": [
+                0,
+                36
+               ],
+               "full_text": "김지우 그만 커라!!\n(이 사진은 내가 짱 좋아하고 아끼는 사진) https://t.co/vfzeI5ZCUI",
+               "hashtag_entities": [],
+               "smarttags": []
+              },
+              "edit_control": {
+               "__typename": "EditControlInitial",
+               "edit_tweet_ids": [
+                "2043600958891159895"
+               ],
+               "editable_until_msecs": "1776071011000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "__typename": "ApiGrokTranslateResponse",
+               "is_available": false
+              },
+              "id": "VHdlZXQ6MjA0MzYwMDk1ODg5MTE1OTg5NQ==",
+              "legacy": {
+               "conversation_id_str": "2043600946023039276",
+               "entities": {
+                "media": [
+                 {
+                  "expanded_url": "https://x.com/WE_NMIXX/status/2043600958891159895/photo/1"
+                 }
+                ]
+               },
+               "lang": "ko",
+               "possibly_sensitive": false
+              },
+              "media_entities2": [
+               {
+                "__typename": "ApiMediaEntity",
+                "allow_download_status": {
+                 "allow_download": true
+                },
+                "expanded_url": "https://x.com/WE_NMIXX/status/2043600958891159895/photo/1",
+                "ext_media_availability": {
+                 "status": "Available"
+                },
+                "ext_playlists": [],
+                "features": {},
+                "id_str": "2043600949521055744",
+                "indices": [
+                 37,
+                 60
+                ],
+                "media_url_https": "https://pbs.twimg.com/media/HFxUPHLagAARnxi.jpg",
+                "original_info": {
+                 "height": 1440,
+                 "width": 1152
+                },
+                "type": "photo"
+               }
+              ],
+              "mention_entities": [],
+              "quick_promote_eligibility": {
+               "eligibility": "IneligibleNotVerified"
+              },
+              "reply_to_results": {
+               "__typename": "TweetResults",
+               "id": "VHdlZXRSZXN1bHRzOjIwNDM2MDA5NDYwMjMwMzkyNzY=",
+               "rest_id": "2043600946023039276"
+              },
+              "reply_to_user_results": {
+               "id": "VXNlclJlc3VsdHM6MTcyMTc3NDA5MDM1MTIyNjg4MA==",
+               "rest_id": "1721774090351226880",
+               "result": {
+                "__typename": "User",
+                "core": {
+                 "screen_name": "WE_NMIXX"
+                },
+                "id": "VXNlcjoxNzIxNzc0MDkwMzUxMjI2ODgw",
+                "rest_id": "1721774090351226880"
+               }
+              },
+              "rest_id": "2043600958891159895",
+              "unmention_data": {
+               "id": "VW5tZW50aW9uczoKAAEcXFQ7olsBLA8AAgoAAAAAAA=="
+              },
+              "url_entities": [],
+              "views": {
+               "count": "169184"
+              }
+             }
+            }
+           }
+          },
+          "entry_id": "tweet-2043600958891159895",
+          "sort_index": "2133789358803648488"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineCursor",
+           "cursor_type": "Top",
+           "value": "DAAHCgABHZy-HdUAJvoLAAIAAAATMjEzMDI3ODgzMTU3NTcwMzg5MggAAwAAAAEAAA"
+          },
+          "entry_id": "cursor-top-2133789358803648490",
+          "sort_index": "2133789358803648490"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineCursor",
+           "cursor_type": "Bottom",
+           "value": "DAAHCgABHZy-HdT__9MLAAIAAAATMjEyNjY3Njg2NDQyOTQyOTE5NggAAwAAAAIAAA"
+          },
+          "entry_id": "cursor-bottom-2133789358803648469",
+          "sort_index": "2133789358803648469"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

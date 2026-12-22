@@ -189,3 +189,14 @@
 - Mongo에 저장하지 않고 Redis에만 `link_preview:{url}` 키로 7일 캐싱(`app.service.link_preview`)
 - `http`/`https`가 아닌 scheme이거나 호스트가 없으면 400, 대상 URL fetch 실패(상태코드 400대 이상, 타임아웃, DNS 실패 등)면 502
 - 응답은 최대 1MB까지만 읽고, 타임아웃 5초, 리다이렉트 최대 3회로 제한(남용 방지)
+
+## crawler-triggers(crawler_trigger.py)
+크롤러 실행 요청	POST	/crawler-triggers	크롤러	토큰(X-Trigger-Token)
+크롤러 실행 요청 가져가기	POST	/crawler-triggers/claim	크롤러	토큰(X-Claim-Token)
+
+### 참고
+- 휴대폰 자동화(MacroDroid)가 X 앱의 NMIXX_official·WE_NMIXX 새 글 알림을 받으면 실행 요청을 남기고, PC의 `x_crawler/watch.py`가 1분마다 가져가 크롤러를 돌린다. PC는 바깥으로 요청만 보내므로 포트를 열지 않는다(`docs/x_crawler/크롤러_자동화.md`)
+- 로그인 사용자 권한이 아니라 서버 `.env`의 토큰 두 개로 인증한다. `CRAWLER_TRIGGER_TOKEN`(휴대폰, 요청만 가능)과 `CRAWLER_CLAIM_TOKEN`(PC, 가져가기만 가능)을 나눠서 휴대폰 토큰이 새도 요청을 빼낼 수는 없게 함. 토큰이 비어 있으면 두 API 모두 404(꺼짐)
+- `POST /crawler-triggers` 본문 `{"account": "nmixx_official" | "we_nmixx"}`(생략 시 전 계정), 응답 202 `{"accepted": true}`. IP당 시간당 30회 제한
+- `POST /crawler-triggers/claim` 응답 `{"accounts": [...], "requested_at": ...}` — 쌓인 요청을 한 번에 꺼내고 지운다(Redis `crawler_trigger:pending` SET을 SPOP). 알림이 몰려와도 한 번의 실행으로 합쳐지고, 하루 안에 안 가져가면 사라짐. IP당 시간당 180회 제한
+- 토큰이 틀리면 401. 비교는 `hmac.compare_digest`

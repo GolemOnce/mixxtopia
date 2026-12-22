@@ -18,6 +18,7 @@ from app.router import (
     access_log,
     bustercall,
     comment,
+    crawler_trigger,
     link_preview,
     official,
     photo,
@@ -54,6 +55,7 @@ app.include_router(suggest.router)
 app.include_router(photo.router)
 app.include_router(playlist.router)
 app.include_router(access_log.router)
+app.include_router(crawler_trigger.router)
 
 
 @app.on_event("startup")

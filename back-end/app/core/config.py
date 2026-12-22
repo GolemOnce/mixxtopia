@@ -24,6 +24,12 @@ class Settings:
 
     aws_region: str = os.environ.get("AWS_REGION", "ap-northeast-2")
 
+    # X 크롤러 실행 신호(router/crawler_trigger.py). 비어 있으면 해당 API가 꺼진다(404).
+    # trigger: 휴대폰 자동화(MacroDroid)가 새 글 알림을 받으면 보내는 토큰 — 실행 요청만 가능
+    # claim: PC 크롤러(x_crawler/watch.py)가 요청을 가져갈 때 쓰는 토큰
+    crawler_trigger_token: str = os.environ.get("CRAWLER_TRIGGER_TOKEN", "")
+    crawler_claim_token: str = os.environ.get("CRAWLER_CLAIM_TOKEN", "")
+
 
 settings = Settings()
 env_guard.enforce(settings.mongodb_uri, settings.app_env, settings.allow_remote_db)

@@ -84,10 +84,12 @@ async def crawl_account(
     max_scrolls: int,
     stall_limit: int = 3,
     dump_dir: Path | None = None,
+    report: dict | None = None,
 ) -> list[Tweet]:
     """last_id보다 새로운 트윗을 오래된 순으로 반환. last_id가 None이면 max_scrolls만큼 백필.
     max_scrolls <= 0이면 횟수 상한 없이, stall_limit(연속으로 새 글 안 잡히는 횟수)에만
-    의존해서 진짜 끝까지 돈다 — 대량 백필(수천~수만 개) 때 임의의 숫자를 안 넣어도 됨."""
+    의존해서 진짜 끝까지 돈다 — 대량 백필(수천~수만 개) 때 임의의 숫자를 안 넣어도 됨.
+    report를 넘기면 받은 응답·파싱 결과 요약을 채워준다(health.py가 형식 변경 판정에 씀)."""
     page = await context.new_page()
     collected: dict[str, Tweet] = {}
     state = {"reached": False, "rate_limited": False, "timeline_seen": False}
@@ -238,8 +240,24 @@ async def crawl_account(
         await page.close()
 
     # 이 계정 트윗이 하나라도 파싱됐으면 파서/오퍼레이션은 정상이고 정말 새 글이 없는 것
-    if not collected and not any(parsed for _, _, parsed in seen_ops.values()):
-        _report_empty(username, dom_count, seen_ops, debug_bodies)
+    parsed_total = sum(parsed for _, _, parsed in seen_ops.values())
+    debug_files: list[str] = []
+    if not collected and not parsed_total:
+        debug_files = _report_empty(username, dom_count, seen_ops, debug_bodies)
+    if report is not None:
+        report.update(
+            ops={
+                op: {"responses": n, "max_bytes": size, "parsed": parsed}
+                for op, (n, size, parsed) in seen_ops.items()
+            },
+            parsed=parsed_total,
+            collected=len(collected),
+            timeline_seen=state["timeline_seen"],
+            rate_limited=state["rate_limited"],
+            unknown_ops_with_tweets=sorted(announced),
+            dom_count=dom_count,
+            debug_files=debug_files,
+        )
 
     if state["rate_limited"]:
         log.warning("rate limit 감지: %s", username)
@@ -251,7 +269,7 @@ async def crawl_account(
 
 def _report_empty(
     username: str, dom_count: int, seen_ops: dict[str, list[int]], bodies: dict[str, bytes]
-) -> None:
+) -> list[str]:
     """이 계정 트윗을 하나도 파싱하지 못한 경우 — 진짜 새 글이 없는 게 아니라 응답
     형식/이름이 바뀌었을 가능성이 크다. 받은 GraphQL 응답 요약을 로그로 남기고
     원문을 data/debug/에 저장해서 바로 원인을 볼 수 있게 한다."""
@@ -273,16 +291,20 @@ def _report_empty(
         if op in OPERATION_NAMES or len(body) >= 10 * 1024
     }
     if not targets:
-        return
+        return []
     DEBUG_DIR.mkdir(parents=True, exist_ok=True)
+    saved = []
     for op, body in targets.items():
-        (DEBUG_DIR / f"{username}_{op}.json").write_bytes(body)
+        path = DEBUG_DIR / f"{username}_{op}.json"
+        path.write_bytes(body)
+        saved.append(str(path))
     log.warning(
         "[%s] 트윗 파싱 0개 — 응답 원문 저장(%s): %s",
         username,
         ", ".join(targets),
         DEBUG_DIR,
     )
+    return saved
 
 
 def _make_dumper(dump_dir: Path, index: list[str]):

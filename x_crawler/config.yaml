@@ -24,3 +24,14 @@ accounts:
     official_account: we_nmixx
     include_retweets: false
     include_replies: false
+
+# 자동 실행(watch.py, scheduled_run.sh)과 알림(alert.py) 설정 — docs/x_crawler/크롤러_자동화.md
+automation:
+  trigger_poll_sec: 60       # mixxtopia 서버에 실행 요청(휴대폰 알림)이 있는지 확인하는 간격
+  trigger_delay_sec: 30      # 요청을 받은 뒤 이만큼 기다렸다 실행(알림이 몰려올 때 한 번으로 합침)
+  min_run_gap_sec: 120       # 실행 사이 최소 간격(X 요청 제한 대비)
+  fallback_hours: 3          # 알림을 놓쳐도 이 간격으로는 한 번씩 실행(형식 변경 감지도 이때 확인)
+  github_alerts: true        # 형식 변경·세션 만료·차단·오류를 GitHub 이슈로 알림(라벨 crawler-alert)
+  remind_hours: 12           # 같은 문제가 이어지면 이 간격으로만 이슈에 댓글
+  autofix: true              # 형식 변경이면 Claude Code로 수정 브랜치+PR 생성(머지는 사람이 함)
+  autofix_base: dev

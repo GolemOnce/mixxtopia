@@ -1,0 +1,40 @@
+name: Python tests
+
+# PR(크롤러 자동 수정 PR 포함)과 dev 푸시에서 백엔드·크롤러 테스트를 돌린다.
+# 배포는 deploy.yml(main 푸시)만 한다.
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Back-end install
+        working-directory: back-end
+        run: pip install -r requirements-dev.txt
+
+      - name: Back-end lint
+        working-directory: back-end
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Back-end test
+        working-directory: back-end
+        run: pytest -q
+
+      - name: X crawler test
+        run: |
+          pip install -r x_crawler/requirements.txt
+          pytest -q x_crawler/tests

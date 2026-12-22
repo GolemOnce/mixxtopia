@@ -53,6 +53,11 @@ jobs:
         working-directory: back-end
         run: pytest -q
 
+      - name: X crawler test
+        run: |
+          pip install -r x_crawler/requirements.txt
+          pytest -q x_crawler/tests
+
   deploy:
     needs: build-check
     runs-on: ubuntu-latest

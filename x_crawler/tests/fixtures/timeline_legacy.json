@@ -1,0 +1,35 @@
+{
+ "_comment": "2026-11 이전 형식(legacy.full_text/created_at, extended_entities, entryId, type)을 손으로 줄여 만든 자료",
+ "data": {"user": {"result": {"timeline_v2": {"timeline": {"instructions": [
+  {"type": "TimelinePinEntry", "entry": {"entryId": "tweet-1000", "content": {}}},
+  {"type": "TimelineAddEntries", "entries": [
+   {"entryId": "tweet-2001", "content": {"itemContent": {"tweet_results": {"result": {
+    "__typename": "Tweet", "rest_id": "2001",
+    "core": {"user_results": {"result": {"legacy": {"screen_name": "NMIXX_official"}}}},
+    "legacy": {
+     "full_text": "[📸] 사진 &amp; 공지 https://t.co/abc https://t.co/media1",
+     "created_at": "Wed Oct 01 09:00:00 +0000 2026",
+     "conversation_id_str": "2001",
+     "entities": {"urls": [{"url": "https://t.co/abc", "expanded_url": "https://nmixx.example/notice"}]},
+     "extended_entities": {"media": [{"type": "photo", "media_url_https": "https://pbs.twimg.com/media/AAA.jpg"}]}
+    }}}}}},
+   {"entryId": "tweet-2002", "content": {"itemContent": {"tweet_results": {"result": {
+    "__typename": "TweetWithVisibilityResults", "tweet": {
+     "rest_id": "2002",
+     "core": {"user_results": {"result": {"legacy": {"screen_name": "NMIXX_official"}}}},
+     "legacy": {
+      "full_text": "@someone 다른 계정에 단 답글",
+      "created_at": "Wed Oct 01 10:00:00 +0000 2026",
+      "conversation_id_str": "1999",
+      "in_reply_to_screen_name": "someone",
+      "extended_entities": {"media": [{"type": "video", "video_info": {"variants": [
+       {"content_type": "application/x-mpegURL", "url": "https://video.twimg.com/a.m3u8"},
+       {"content_type": "video/mp4", "bitrate": 832000, "url": "https://video.twimg.com/low.mp4"},
+       {"content_type": "video/mp4", "bitrate": 2176000, "url": "https://video.twimg.com/high.mp4"}]}}]}
+     }}}}}}},
+   {"entryId": "tweet-2003", "content": {"itemContent": {"tweet_results": {"result": {"__typename": "TweetTombstone"}}}}},
+   {"entryId": "promoted-tweet-9", "content": {"itemContent": {"tweet_results": {"result": {"rest_id": "9"}}}}},
+   {"entryId": "cursor-bottom-1", "content": {"value": "x"}}
+  ]}
+ ]}}}}}
+}

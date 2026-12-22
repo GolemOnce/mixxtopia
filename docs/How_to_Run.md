@@ -80,6 +80,9 @@ ruff format .
 # back-end — pytest(설정은 back-end/pyproject.toml). DB/Redis/네트워크 없이 돈다
 cd back-end
 pytest -q
+
+# X 크롤러 — 파서 회귀 테스트(실제 응답을 줄인 자료) + 자동화 판정 테스트. 레포 루트에서
+x_crawler/.venv/bin/python -m pytest -q x_crawler/tests
 ```
 
-main push 시 CI(`.github/workflows/deploy.yml`의 build-check)에서 린트와 함께 실행되고, 실패하면 배포되지 않는다.
+main push 시 CI(`.github/workflows/deploy.yml`의 build-check)에서 린트와 함께 실행되고, 실패하면 배포되지 않는다. PR과 dev push에서는 `.github/workflows/test.yml`이 같은 Python 테스트를 돌린다(배포 없음).

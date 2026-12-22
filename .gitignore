@@ -31,6 +31,8 @@ x_index.html
 /x_crawler/.venv
 /x_crawler/cookies_export.json
 /x_crawler/cookies_manual.txt
+/x_crawler/tests/__pycache__/
+
 
 /music_crawler/__pycache__/
 /music_crawler/.pw-profile

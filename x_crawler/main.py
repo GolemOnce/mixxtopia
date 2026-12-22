@@ -12,7 +12,7 @@ import httpx
 import yaml
 from playwright.async_api import BrowserContext, async_playwright
 
-from . import env, mongo_sync, s3_upload
+from . import env, health, mongo_sync, s3_upload
 from .browser import PageBlocked, RateLimited, SessionExpired, crawl_account, open_context
 from .formatter import build_post, is_thread, save_post, thread_content, thread_title
 from .media import download_all
@@ -78,7 +78,10 @@ async def process_account(
     backfill: bool = False,
     max_scrolls_override: int | None = None,
     debug_dump: bool = False,
-) -> None:
+    report: dict | None = None,
+) -> dict:
+    """한 계정을 수집·저장하고 {"saved", "already"} 개수를 돌려준다. report엔 crawl_account의
+    응답/파싱 요약이 채워진다(health.json 판정용)."""
     username = acc["username"]
     sync_enabled = cfg.get("mixxtopia_sync", {}).get("enabled", False)
     last_id = store.get_last_id(username)
@@ -108,12 +111,13 @@ async def process_account(
         max_scrolls=max_scrolls,
         stall_limit=cfg["stall_limit"],
         dump_dir=dump_dir,
+        report=report,
     )
     if debug_dump:
         # 진단 모드는 수집 결과를 로그로만 보여주고 로컬 기록/운영 DB/S3엔 아무것도 쓰지 않는다
         newest = tweets[-1].created_at.isoformat() if tweets else "-"
         log.info("[%s] 진단 모드: 파싱 %d개(최신 %s), 저장 안 함", username, len(tweets), newest)
-        return
+        return {"saved": 0, "already": 0}
 
     new_last_id = last_id
     saved = 0
@@ -151,6 +155,7 @@ async def process_account(
         saved,
         already,
     )
+    return {"saved": saved, "already": already}
 
 
 async def run(
@@ -165,11 +170,46 @@ async def run(
     if not accounts:
         raise SystemExit(f"config에 없는 계정: {only}")
 
-    if cfg.get("mixxtopia_sync", {}).get("enabled", False):
-        s3_upload.ensure_bucket()
-        await mongo_sync.ensure_indexes()
+    started_at = datetime.now()
+    results: list[dict] = []
+    run_error = ""
+    try:
+        if cfg.get("mixxtopia_sync", {}).get("enabled", False):
+            s3_upload.ensure_bucket()
+            await mongo_sync.ensure_indexes()
+        store = Storage(str(BASE_DIR / cfg["db_path"]))
+        await _run_accounts(
+            cfg, accounts, store, guest, backfill, max_scrolls_override, debug_dump, results
+        )
+    except Exception as exc:
+        run_error = f"{type(exc).__name__}: {exc}"
+        raise
+    finally:
+        # 진단 모드는 실제 수집이 아니므로 상태를 덮어쓰지 않는다. 예외로 끝나도 기록은 남긴다.
+        # 계정을 하나도 못 돌리고 실패했으면(DB·S3·브라우저 준비 단계) 전 계정을 error로 남긴다.
+        if not debug_dump:
+            done = {r["username"] for r in results}
+            missed = "error" if run_error and not results else "skipped"
+            results += [
+                health.account_result(a["username"], missed, {}, message=run_error)
+                for a in accounts
+                if a["username"] not in done
+            ]
+            report = health.build(started_at, results)
+            health.write(BASE_DIR / "data" / "health.json", report)
+            log.info("실행 상태: %s (data/health.json)", report["status"])
 
-    store = Storage(str(BASE_DIR / cfg["db_path"]))
+
+async def _run_accounts(
+    cfg: dict,
+    accounts: list[dict],
+    store: Storage,
+    guest: bool,
+    backfill: bool,
+    max_scrolls_override: int | None,
+    debug_dump: bool,
+    results: list[dict],
+) -> None:
     async with async_playwright() as p, httpx.AsyncClient(timeout=60, follow_redirects=True) as http:
         # --guest면 세션을 아예 안 실어서 로그아웃 상태(게스트)로 접속한다 — 공개 계정
         # 타임라인은 비로그인으로도 보이므로, "세션 쿠키 문제"와 "파서/엔드포인트 문제"를
@@ -182,17 +222,33 @@ async def run(
             for i, acc in enumerate(accounts):
                 if i > 0:
                     await asyncio.sleep(random.uniform(*cfg["account_delay_sec"]))
+                report: dict = {}
+
+                def record(
+                    outcome: str,
+                    counts: dict | None = None,
+                    message: str = "",
+                    username: str = acc["username"],
+                    report: dict = report,
+                ) -> None:
+                    results.append(
+                        health.account_result(username, outcome, report, counts, message)
+                    )
+
                 try:
-                    await process_account(
+                    counts = await process_account(
                         context, http, store, cfg, acc,
                         backfill=backfill, max_scrolls_override=max_scrolls_override,
-                        debug_dump=debug_dump,
+                        debug_dump=debug_dump, report=report,
                     )
+                    record("ok", counts)
                 except RateLimited:
                     log.warning("rate limit → 남은 계정은 다음 실행으로 미룸")
+                    record("rate_limited")
                     break
                 except PageBlocked as exc:
                     log.error("%s → X가 접속을 거부함, 남은 계정은 다음 실행으로 미룸", exc)
+                    record("blocked", message=str(exc))
                     break
                 except SessionExpired:
                     # 로그인 세션이 깨진 채로 끝까지 돌면 guest 쿠키가 쌓여서, 아래에서
@@ -200,8 +256,13 @@ async def run(
                     # 저장을 아예 건너뛰어 기존 세션을 보존한다 — save_session.py/
                     # import_cookies.py로 다시 세션을 만들어야 함.
                     log.error("[%s] 세션 만료됨 → state.json 저장 건너뜀, 세션 재발급 필요", acc["username"])
+                    record("session_expired")
                     session_expired = True
                     break
+                except Exception as exc:
+                    # 운영 DB·S3 연결 실패 등 — 상태를 남기고 예전처럼 실행은 실패로 끝낸다
+                    record("error", message=f"{type(exc).__name__}: {exc}")
+                    raise
 
             if not guest and not session_expired:
                 cookies = await context.cookies()

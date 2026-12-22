@@ -33,6 +33,10 @@ x_index.html
 /x_crawler/cookies_manual.txt
 /x_crawler/tests/__pycache__/
 
+# mcp server
+/mcp_server/.venv
+/mcp_server/__pycache__/
+/mcp_server/tests/__pycache__/
 
 /music_crawler/__pycache__/
 /music_crawler/.pw-profile

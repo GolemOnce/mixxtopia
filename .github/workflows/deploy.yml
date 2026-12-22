@@ -58,6 +58,18 @@ jobs:
           pip install -r x_crawler/requirements.txt
           pytest -q x_crawler/tests
 
+      # mcp 2.x는 Python 3.11 이상
+      - name: Set up Python (MCP server)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: MCP server test
+        working-directory: mcp_server
+        run: |
+          pip install -r requirements.txt
+          pytest -q tests
+
   deploy:
     needs: build-check
     runs-on: ubuntu-latest

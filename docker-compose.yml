@@ -6,6 +6,8 @@ services:
     env_file:
       - ./back-end/.env
     environment:
+      # 운영 컨테이너 표시 — 이게 없으면 백엔드가 원격 DB(Atlas) 연결을 거부한다(app/core/env_guard.py)
+      APP_ENV: production
       REDIS_HOST: redis
       REDIS_PORT: 6379
     depends_on:

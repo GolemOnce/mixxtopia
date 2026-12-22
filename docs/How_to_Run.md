@@ -1,6 +1,7 @@
 # Back-end
 - 커맨드 입력 경로 : mixxtopia/back-end/
 - case 1, 2 중 선택
+- 로컬은 반드시 `--env-file .env.local`로 실행 — 그냥 켜면 `.env`(운영 Atlas)를 읽는데, 운영 컨테이너(`APP_ENV=production`)가 아니면 원격 DB 연결을 거부하고 시작을 멈춘다(`app/core/env_guard.py`). 정말 원격 DB를 써야 할 때만 `ALLOW_REMOTE_DB=1`을 함께 지정
 ## case 1.
 - 가상환경 실행 후 uvicorn으로 run
 ```
@@ -9,14 +10,14 @@
 .venv/bin/activate       # macOS/Linux/WSL
 
 # run
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --env-file .env.local
 ``` 
 ## case 2.
 - 가상환경을 실행해도 uvicorn: command not found가 뜨는 경우
 - CI/CD/배포 스크립트에서 사용하는 경우
 ```
-.venv/Scripts/Python.exe -m uvicorn app.main:app --reload   # Windows
-.venv/bin/python -m uvicorn app.main:app --reload           # macOS/Linux/WSL
+.venv/Scripts/Python.exe -m uvicorn app.main:app --reload --env-file .env.local   # Windows
+.venv/bin/python -m uvicorn app.main:app --reload --env-file .env.local           # macOS/Linux/WSL
 ```
 <br></br>
 

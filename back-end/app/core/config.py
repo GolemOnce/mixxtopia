@@ -2,10 +2,15 @@ import os
 
 from dotenv import load_dotenv
 
+from app.core import env_guard
+
 load_dotenv(".env")
 
 
 class Settings:
+    # production은 운영 컨테이너(docker-compose.yml)에서만 지정. 그 밖에선 원격 DB 연결을 막는다.
+    app_env: str = os.environ.get("APP_ENV", "local")
+    allow_remote_db: bool = os.environ.get("ALLOW_REMOTE_DB", "") == "1"
     mongodb_uri: str = os.environ["MONGODB_URI"]
     redis_host: str = os.environ.get("REDIS_HOST", "127.0.0.1")
     redis_port: int = int(os.environ.get("REDIS_PORT", "6379"))
@@ -21,3 +26,4 @@ class Settings:
 
 
 settings = Settings()
+env_guard.enforce(settings.mongodb_uri, settings.app_env, settings.allow_remote_db)

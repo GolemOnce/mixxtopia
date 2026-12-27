@@ -78,13 +78,16 @@ def crawl_args(requested: list[str], usernames: dict[str, str]) -> list[str]:
     return ["--account", targets.pop()]
 
 
-def run_crawler(args: list[str]) -> None:
+def run_crawler(args: list[str], dry_run: bool = False) -> None:
     log.info("크롤러 실행 %s", " ".join(args) or "(전 계정)")
+    if dry_run:
+        log.info("--dry-run이라 실제 실행은 건너뜀")
+        return
     result = subprocess.run([str(BASE_DIR / "scheduled_run.sh"), *args], check=False)
     log.info("크롤러 종료 코드 %s", result.returncode)
 
 
-def watch(once: bool = False) -> None:
+def watch(once: bool = False, dry_run: bool = False) -> None:
     cfg, usernames = load_cfg()
     poll = cfg.get("trigger_poll_sec", 60)
     delay = cfg.get("trigger_delay_sec", 30)
@@ -103,12 +106,12 @@ def watch(once: bool = False) -> None:
                 time.sleep(delay)
                 pending += claim(client)  # 기다리는 동안 더 온 알림까지 합친다
                 last_attempt = time.time()
-                run_crawler(crawl_args(pending, usernames))
+                run_crawler(crawl_args(pending, usernames), dry_run)
                 pending = []
             elif since_last >= fallback:
                 log.info("보조 주기 실행(마지막 실행 %.1f시간 전)", since_last / 3600)
                 last_attempt = time.time()
-                run_crawler([])
+                run_crawler([], dry_run)
             if once:
                 return
             time.sleep(poll)
@@ -117,6 +120,8 @@ def watch(once: bool = False) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true")
+    # 요청 확인·계정 판정까지만 하고 크롤러는 돌리지 않음(연결 테스트용)
+    ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
     (DATA / "logs").mkdir(parents=True, exist_ok=True)
@@ -134,7 +139,7 @@ def main() -> None:
         log.info("이미 감시 중인 프로그램이 있어 종료")
         return
     log.info("감시 시작 (%s)", datetime.now(timezone.utc).isoformat(timespec="seconds"))
-    watch(args.once)
+    watch(args.once, args.dry_run)
 
 
 if __name__ == "__main__":

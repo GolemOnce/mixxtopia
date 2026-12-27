@@ -27,10 +27,9 @@ AI 에이전트(Claude Code 등)가 mixxtopia의 공개 데이터와 로컬 크�
 ```bash
 cd /home/son/mixxtopia
 uv venv mcp_server/.venv && uv pip install --python mcp_server/.venv/bin/python -r mcp_server/requirements.txt
-
-# Claude Code에 등록(이 PC의 이 사용자만)
-claude mcp add mixxtopia -- /home/son/mixxtopia/mcp_server/.venv/bin/python /home/son/mixxtopia/mcp_server/server.py
 ```
+- 등록: 레포 루트의 `.mcp.json`에 `mixxtopia`로 등록돼 있어서, 이 레포에서 Claude Code를 열면
+  자동으로 잡힌다(처음 한 번 사용 승인). venv만 위 명령으로 만들어 두면 된다.
 - 로컬 백엔드를 보려면 `MIXXTOPIA_API_BASE=http://127.0.0.1:8000`을 환경변수로 준다.
 
 ## 테스트

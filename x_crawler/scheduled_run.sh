@@ -26,6 +26,10 @@ echo "== $(date '+%F %T') 크롤러 실행 $*" | tee -a "$LOG"
 x_crawler/.venv/bin/python -m x_crawler.main "$@" >>"$LOG" 2>&1
 rc=$?
 x_crawler/.venv/bin/python -m x_crawler.alert >>"$LOG" 2>&1 || echo "alert 실패(로그 확인): $LOG"
+# 새로 올라온 사진을 사진 검색 인덱스에 넣는다(새 사진만, 모델이 없으면 건너뜀). 실패해도 크롤 결과와 무관
+if [ $rc -eq 0 ]; then
+  x_crawler/.venv/bin/python -m x_crawler.photo_index >>"$LOG" 2>&1 || echo "사진 인덱싱 실패(로그 확인): $LOG"
+fi
 tail -n 3 "$LOG"
 find "$DATA/logs" -name 'run_*.log' -mtime +14 -delete
 exit $rc

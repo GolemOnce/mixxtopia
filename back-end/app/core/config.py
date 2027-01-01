@@ -30,6 +30,14 @@ class Settings:
     crawler_trigger_token: str = os.environ.get("CRAWLER_TRIGGER_TOKEN", "")
     crawler_claim_token: str = os.environ.get("CRAWLER_CLAIM_TOKEN", "")
 
+    # 사진으로 찾기(router/photo.py) — 올린 사진을 벡터로 바꾸는 Lambda 함수 이름
+    # (terraform/lambda.tf).
+    # 비어 있으면 사진 검색 API가 503(준비 중)을 돌려준다.
+    photo_embed_function: str = os.environ.get("PHOTO_EMBED_FUNCTION", "")
+    # 로컬 개발 전용: Lambda 이미지(public.ecr.aws/lambda/python:3.12)로 띄운 에뮬레이터 주소.
+    # 이때 PHOTO_EMBED_FUNCTION=function (photo_embed/README.md "로컬 개발")
+    photo_embed_endpoint_url: str | None = os.environ.get("PHOTO_EMBED_ENDPOINT_URL") or None
+
 
 settings = Settings()
 env_guard.enforce(settings.mongodb_uri, settings.app_env, settings.allow_remote_db)

@@ -85,6 +85,15 @@
 사진 단일 조회	GET	/photos/{photoId}	사진	all
 사진 등록	POST	/photos	사진	admin,manager
 사진 삭제	DELETE	/photos/{photoId}	사진	admin,manager
+사진으로 찾기	POST	/photos/searches	사진	all
+
+### 참고
+- `POST /photos/searches` — 사진을 올리면 비슷한 공식 게시판(officials) 사진과 그 글의 날짜를 돌려준다(명세 #5 "언제 사진인지 찾기")
+  - 요청 본문이 이미지 자체(`Content-Type: image/jpeg|png|webp`, 최대 1MB — nginx 기본 한도와 같음). 프론트는 긴 변 1024px JPEG로 줄여서 보낸다. 형식·내용(파일 시그니처)이 안 맞으면 415, 크면 413
+  - 쿼리 `limit`(기본 12, 1~24). 응답 `{"items": [{official_id, photo_url, account, posted_at, title, link, similarity}]}` — similarity는 코사인 유사도(1에 가까울수록 같은 사진), 높은 순
+  - 비로그인도 사용 가능(조회 기능 정책). IP당 시간당 30회 제한
+  - 올린 사진은 저장하지 않는다 — 백엔드가 임베딩 Lambda(`photo_embed/`)로 넘겨 벡터만 받고 버린 뒤, Atlas Vector Search(`photo_vectors`)로 찾는다. 이미지로 읽을 수 없으면 422, Lambda 미설정(`PHOTO_EMBED_FUNCTION`)·장애·벡터 인덱스 없음이면 503
+  - 삭제된 글, 사진이 바뀐 글의 예전 벡터는 결과에서 뺀다
 
 ## posts(post.py)
 게시글 목록 조회	GET	/posts	게시글	all

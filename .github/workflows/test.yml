@@ -1,6 +1,6 @@
 name: Python tests
 
-# PR(크롤러 자동 수정 PR 포함)과 dev 푸시에서 백엔드·크롤러·MCP 서버 테스트를 돌린다.
+# PR(크롤러 자동 수정 PR 포함)과 dev 푸시에서 백엔드·크롤러·사진 임베딩·MCP 서버 테스트를 돌린다.
 # 배포는 deploy.yml(main 푸시)만 한다.
 on:
   pull_request:
@@ -38,6 +38,12 @@ jobs:
         run: |
           pip install -r x_crawler/requirements.txt
           pytest -q x_crawler/tests
+
+      # 사진으로 찾기 임베딩(Lambda·인덱서 공통) — 모델 파일 없이 전처리·입력 검증만
+      - name: Photo embed test
+        run: |
+          pip install -r photo_embed/requirements.txt
+          pytest -q photo_embed/tests
 
       # mcp 2.x는 Python 3.11 이상
       - name: Set up Python (MCP server)

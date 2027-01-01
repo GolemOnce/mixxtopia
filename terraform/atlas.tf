@@ -62,3 +62,20 @@ locals {
     "mongodb+srv://${mongodbatlas_database_user.app.username}:${random_password.atlas_app_user.result}@",
   )
 }
+
+# 사진으로 찾기 — photo_vectors.embedding(512차원, 정규화된 벡터라 dotProduct) 벡터 인덱스.
+# M0는 검색·벡터 인덱스를 합쳐 3개까지. account는 나중에 계정 필터 검색용.
+# 컬렉션이 먼저 있어야 하므로 인덱서(python -m x_crawler.photo_index)를 한 번 돌린 뒤 apply한다.
+resource "mongodbatlas_search_index" "photo_vectors" {
+  project_id      = mongodbatlas_project.main.id
+  cluster_name    = mongodbatlas_cluster.main.name
+  database        = "mixxtopia"
+  collection_name = "photo_vectors"
+  name            = "photo_vector_index"
+  type            = "vectorSearch"
+
+  fields = jsonencode([
+    { type = "vector", path = "embedding", numDimensions = 512, similarity = "dotProduct" },
+    { type = "filter", path = "account" },
+  ])
+}

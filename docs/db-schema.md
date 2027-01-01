@@ -196,6 +196,24 @@
 - 플레이리스트 커스텀용 테이블
 - 앨범 커버 이미지 frontcloud + s3(테스트-localstack) 저장 후 presigned url 활용해 불러옴
 
+## photo_vectors(photo.py, 사진으로 찾기 벡터)
+- _id varchar PK `{official_id}:{사진 순번}`
+- official_id UUID 공식 게시판 글
+- idx int 글 안의 사진 순번(photo_links 인덱스)
+- photo_url url 사진 주소(벡터를 만든 시점의 photo_links 값)
+- account varchar(16) 계정(officials와 같음, 계정 필터용)
+- posted_at timestamp 글 업로드 시간(officials 복사)
+- model varchar 임베딩 모델 이름(`openclip/xlm-roberta-base-ViT-B-32/laion5b_s13b_b90k`)
+- embedding binData vector(float32 × 512, 정규화) 이미지 벡터
+- indexed_at timestamp 벡터를 만든 시간
+
+### 참고
+- 공식 게시판 사진만 넣는다(공식 X 계정). 버블·팬클럽 등 유료 콘텐츠는 이 컬렉션에 절대 넣지 않는다
+- `x_crawler/photo_index.py`가 채운다(크롤 직후 새 사진만, 지워진 글·바뀐 사진의 벡터는 정리). 백엔드는 읽기만 함
+- Atlas Vector Search 인덱스 `photo_vector_index`(terraform/atlas.tf) — embedding 512차원 dotProduct + account 필터
+- 벡터 1개 약 2KB(float32 바이너리) — 사진 1만 장에 약 20MB. 배열로 저장하면 3배 이상 커져서 M0(0.5GB)에 부담
+- BaseEntity를 쓰지 않는다(사람이 만들고 고치는 데이터가 아니라 officials에서 파생되는 색인)
+
 ## recommended_playlists(playlist.py, 권장 플레이리스트)
 - playlist_id UUID PK
 - title varchar(100) 플레이리스트 제목

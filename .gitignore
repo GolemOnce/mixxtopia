@@ -54,3 +54,9 @@ x_index.html
 /terraform/*.tfplan
 /terraform/tfplan
 /terraform/crash.log
+
+# photo search embedding model (photo_embed/README.md)
+/photo_embed/models/
+/photo_embed/build/
+/photo_embed/__pycache__/
+/photo_embed/tests/__pycache__/

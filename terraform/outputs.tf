@@ -23,3 +23,8 @@ output "ssh_command" {
   description = "새 서버 접속 커맨드"
   value       = "ssh -i <개인키 경로> ubuntu@${aws_eip.app.public_ip}"
 }
+
+# 백엔드 .env의 PHOTO_EMBED_FUNCTION 값
+output "photo_embed_function_name" {
+  value = aws_lambda_function.photo_embed.function_name
+}

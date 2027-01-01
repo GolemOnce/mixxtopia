@@ -1,0 +1,4 @@
+# 실행용(Lambda·인덱서 공통) — PyTorch 없이 ONNX 모델만 돌린다
+onnxruntime>=1.20
+numpy>=1.26
+pillow>=10.0

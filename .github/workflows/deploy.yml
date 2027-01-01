@@ -58,6 +58,12 @@ jobs:
           pip install -r x_crawler/requirements.txt
           pytest -q x_crawler/tests
 
+      # 사진으로 찾기 임베딩(Lambda·인덱서 공통) — 모델 파일 없이 전처리·입력 검증만
+      - name: Photo embed test
+        run: |
+          pip install -r photo_embed/requirements.txt
+          pytest -q photo_embed/tests
+
       # mcp 2.x는 Python 3.11 이상
       - name: Set up Python (MCP server)
         uses: actions/setup-python@v5

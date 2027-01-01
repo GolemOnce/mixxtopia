@@ -1,0 +1,6 @@
+# 모델을 ONNX로 내보낼 때만(1회). 실행에는 필요 없음
+-r requirements.txt
+torch
+open_clip_torch
+onnx
+onnxscript

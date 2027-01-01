@@ -113,6 +113,15 @@ resource "aws_instance" "app" {
     domain_name  = var.domain_name
   })
 
+  # 백엔드가 Docker 컨테이너 안에서 인스턴스 역할 자격증명(사진 검색 Lambda 호출 등)을 받으려면
+  # 메타데이터 응답이 한 단계(docker 브리지) 더 건너가야 해서 hop limit을 2로 둔다. IMDSv2만 허용.
+  # 인스턴스 교체 없이 제자리에서 바뀐다.
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 2
+  }
+
   root_block_device {
     volume_size = 20
     volume_type = "gp3"

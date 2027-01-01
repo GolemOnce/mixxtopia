@@ -86,6 +86,9 @@ x_crawler/.venv/bin/python -m pytest -q x_crawler/tests
 
 # MCP 서버(mcp_server/README.md) — 가짜 API 응답으로 도구 호출. Python 3.11 이상
 mcp_server/.venv/bin/python -m pytest -q mcp_server/tests
+
+# 사진으로 찾기 임베딩(photo_embed/README.md) — 모델 파일 없이 전처리·입력 검증
+x_crawler/.venv/bin/python -m pytest -q photo_embed/tests
 ```
 
 main push 시 CI(`.github/workflows/deploy.yml`의 build-check)에서 린트와 함께 실행되고, 실패하면 배포되지 않는다. PR과 dev push에서는 `.github/workflows/test.yml`이 같은 Python 테스트를 돌린다(배포 없음).

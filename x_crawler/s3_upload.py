@@ -29,11 +29,20 @@ def _s3():
     return _client
 
 
+def check_public_base_url() -> None:
+    if not env.S3_PUBLIC_BASE_URL.startswith(("https://", "http://")):
+        raise RuntimeError(
+            "S3_PUBLIC_BASE_URL이 비어 있음 — 실제 AWS S3에선 CloudFront 주소(https://...)를 "
+            "x_crawler/.env에 넣어야 한다(terraform output cloudfront_domain)"
+        )
+
+
 def ensure_bucket() -> None:
     """버킷이 없으면 만들고, 공개 읽기 정책 + CORS를 건다(이미 있어도 매번 다시 적용 —
     멱등적이라 비용이 거의 없고, 예전에 버킷만 만들고 CORS 없이 운영됐던 경우도 따라잡게 함).
     실제 S3+CloudFront에서는 버킷을 비공개로 두고 CloudFront OAC로 가리는 게 맞지만,
     로컬 테스트에서는 photo_link를 바로 브라우저로 열어볼 수 있어야 해서 공개로 둔다."""
+    check_public_base_url()
     s3 = _s3()
     try:
         s3.head_bucket(Bucket=env.S3_BUCKET)
@@ -84,6 +93,7 @@ def upload_file(local_path: Path, key: str) -> str:
     boto3.upload_file()은 Content-Type을 자동으로 안 붙여줘서(기본 binary/octet-stream),
     브라우저 <video>가 재생을 거부한다(<img>는 내용 보고 알아서 처리해서 상대적으로 관대함) —
     확장자로 추측해서 명시적으로 지정."""
+    check_public_base_url()
     content_type = mimetypes.guess_type(str(local_path))[0] or "application/octet-stream"
     _s3().upload_file(str(local_path), env.S3_BUCKET, key, ExtraArgs={"ContentType": content_type})
     return f"{env.S3_PUBLIC_BASE_URL}/{key}"
